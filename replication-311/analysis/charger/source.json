@@ -1,0 +1,13 @@
+{
+  "doi": "10.11583/DTU.25425262.v1",
+  "article": "10.1016/j.seta.2023.103512",
+  "author": "Kristian Sevdari",
+  "year": 2024,
+  "license": "CC BY 4.0",
+  "url": "https://ndownloader.figshare.com/articles/25425262/versions/1",
+  "sha256": {
+    "Efficiency_3phase_data.xlsx": "38d777c24415cc26bbb394ef5d93673d572c26262202906d0eb26bed8b1a5ebd",
+    "Powerfactor_3phase_data.xlsx": "acf21caaada8bac79e08ee8a2f5dc258b0a9d8d0e03d295893fd0df14c1d6410",
+    "Reactive_power_3phase_data.xlsx": "942be2f1e1a84052c221f0855652d2078f9becb4bf7fa95ee4f85f18f8c5ab99"
+  }
+}

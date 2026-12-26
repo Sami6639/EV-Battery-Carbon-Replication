@@ -1,0 +1,5 @@
+# Python 3.12.16
+numpy==2.3.2
+pandas==2.2.3
+pyarrow==25.0.1
+matplotlib==3.10.8

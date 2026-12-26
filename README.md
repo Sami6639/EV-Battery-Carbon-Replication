@@ -1,14 +1,26 @@
-# EV Battery Carbon Replication
+# Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
-## Current replication package
+[Download the complete package](replication-311/EV_Battery_Replication.zip) · [Instructions and data sources](replication-311/analysis/) · [Rebuild comparison](replication-311/analysis/checks/comparison.csv) · [Plots](replication-311/analysis/figures/) · [Tables](replication-311/analysis/tables/) · [Equations](replication-311/analysis/equations.tex)
 
-**When Does Waiting to Replace an Electric Vehicle Battery Cut Emissions?**
+This analysis uses 311 charging measurements, 3,142 matched checks on 228 cells and two separate vehicle panels. The policy model compares equal travel and, where relevant, equal storage output. The data do not identify how replacement changes vehicle retirement.
 
-[Download the ZIP](replication-field/EV_Battery_Replication.zip) · [Browse code, inputs and results](replication-field/analysis/) · [Run and verify the analysis](replication-field/)
+Extract the ZIP in an empty directory. For the short run use Python 3.12 with the included requirements.
 
-The current release links time to a range shortfall with the emissions comparison. It includes laboratory matching, FASTSim, two separate charging datasets, pack energy tests, British licensed stock, 40 numerical tables and five figures. See the [field methods](replication-field/analysis/field_checks/README.md), [seven equations](replication-field/analysis/equations.tex) and [rebuild log](replication-field/analysis/checks/comparison.csv). The earlier [four-figure release](https://github.com/Sami6639/EV-Battery-Carbon-Replication/tree/2d04d0327df15f4d667ed6ec1dc1b50022f78c73/replication-field) remains accessible.
+```sh
+python -m pip install -r requirements.txt
+python rebuild.py --mode quick --out quick-check
+```
 
-The sections below document earlier versions of the study. Their files and links remain available for comparison.
+See the [complete instructions](replication-311/analysis/README.md) for the full source reconstruction, limitations and input licences. [Charging audit](replication-311/analysis/charger/README.md) · [Field methods](replication-311/analysis/field_checks/) · [Additional checks](replication-311/analysis/validation/results/)
+
+ZIP SHA-256   `31cc50bc3254728270512e083ae236e8fabca6e4ee0f52349b4b1f889f14aea4`
+
+## Archived versions
+
+The [earlier field release](replication-field/) predates the charging correction. Its 353-row join contains 42 extra observations. Use the [current release](replication-311/) for all manuscript results. Historical instructions and results below apply only to earlier work.
+
+<details>
+<summary>Earlier revisions and original project documentation</summary>
 
 ## Earlier revision
 
@@ -312,3 +324,5 @@ No rights to third-party raw data are granted by this repository. Code reuse sho
 ## Contact
 
 Questions concerning the replication workflow may be submitted through the repository's GitHub Issues page.
+
+</details>

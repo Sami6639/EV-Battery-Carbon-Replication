@@ -1,0 +1,12 @@
+check,rows_or_points,outcome
+archived_three_table_join,854,All keys and all three measured quantities match including missing entries.
+archived_quantiles,3,"Exact match for archived P10, median and P90."
+unchanged_battery_manufacturing_pathways,546,Full archived input matches.
+unchanged_vehicle_survival,1053,Full archived input matches.
+unchanged_grid_pathways,1482,Full archived input matches.
+nhts_vehicle_use_observations,14471,[ 3218.688    10729.496448 19312.128   ]
+nhts_long_distance_observations,13021,[201.17440478]
+US_survival,33,"Age-eight conditional logistic survival, 3 scales and 11 dates."
+manufacturing,104,"Two chemistries, two pathways, 26 dates."
+regional_grid,1404,Annual regional interpolation. National demand weights retained from the archive.
+ID3_reference,6,Archived terminal Wh/km matches to six significant figures.

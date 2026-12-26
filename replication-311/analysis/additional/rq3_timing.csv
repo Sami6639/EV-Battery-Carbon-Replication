@@ -1,0 +1,10 @@
+window_a,window_b,efficiency,n,opposite,wait_to_buy,buy_to_wait
+recurring,only_2025,both,16384,3264,1892,0
+recurring,only_2025,0.85,8192,1,0,0
+recurring,only_2025,0.9,8192,3263,1892,0
+recurring,only_2026,both,16384,760,0,480
+recurring,only_2026,0.85,8192,1,0,0
+recurring,only_2026,0.9,8192,759,0,480
+only_2025,only_2026,both,16384,4022,0,3438
+only_2025,only_2026,0.85,8192,0,0,0
+only_2025,only_2026,0.9,8192,4022,0,3438

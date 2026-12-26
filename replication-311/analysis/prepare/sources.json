@@ -1,0 +1,40 @@
+[
+  {
+    "filename": "cell_eocv2.zip",
+    "url": "https://www.radar-service.eu/radar-backend/archives/zYYmSEIWMwoELRCK/retrieveFile/tRlKWnIpaOUgrqEa",
+    "bytes": 80961324,
+    "sha256": "81c10714570da82f99359d88b394d039f4d116f3bfb337e79d8bfdc370f7afb3",
+    "doi": "10.35097/1947"
+  },
+  {
+    "filename": "cell_plsv2.zip",
+    "url": "https://www.radar-service.eu/radar-backend/archives/zYYmSEIWMwoELRCK/retrieveFile/uEtROzxMiabpTrYb",
+    "bytes": 20815992,
+    "sha256": "fa2b4565de657db37102d9068a5b897862484b290da581602c9420e39ffe9301",
+    "doi": "10.35097/1947"
+  },
+  {
+    "filename": "battery_dataset1.tar.gz",
+    "url": "https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/7c27e551-33a8-4aa4-8e12-bf5d13624419",
+    "api": "https://data.mendeley.com/public-api/datasets/mcsh4hnb8b/files/d35367a0-80df-4f51-b827-b104c24d49cc/file_downloaded",
+    "bytes": 812110847,
+    "sha256": "bf56f38ef1f0c96bb184f085f261f72092d16366c5efb7264df55e68fba16be5",
+    "doi": "10.17632/mcsh4hnb8b.1"
+  },
+  {
+    "filename": "battery_dataset2.tar.gz",
+    "url": "https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/a199ed87-4b6c-4917-93f9-7729aa78899d",
+    "api": "https://data.mendeley.com/public-api/datasets/mcsh4hnb8b/files/aa7b4abd-6411-41f5-ba88-fda2a4fd6552/file_downloaded",
+    "bytes": 418251471,
+    "sha256": "265e3a7b6cedcd8a6c1844c20c9e69f0de7dcdee07f10816c29479791366107f",
+    "doi": "10.17632/mcsh4hnb8b.1"
+  },
+  {
+    "filename": "battery_dataset3.tar.gz",
+    "url": "https://prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com/c98f9ad8-37e1-4cce-802d-b5c4cba3628a",
+    "api": "https://data.mendeley.com/public-api/datasets/mcsh4hnb8b/files/ae211bfa-3f53-4a2c-a828-0ea0e5b1f935/file_downloaded",
+    "bytes": 177847087,
+    "sha256": "0b258606d79d6392c0f8c76e74b1f544650ab7fbf29e758f078c2c6ab74630ad",
+    "doi": "10.17632/mcsh4hnb8b.1"
+  }
+]

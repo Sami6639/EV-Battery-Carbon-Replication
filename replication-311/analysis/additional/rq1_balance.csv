@@ -1,0 +1,6 @@
+metric,p025,p50,p975
+fixed,20,20,20
+common_mean,1,4,7
+common_median,0,2,5
+individual,3,4,5
+different_mean_vs_individual,4,7,10
