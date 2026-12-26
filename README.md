@@ -1,10 +1,20 @@
 # EV Battery Carbon Replication
 
-## Revised manuscript
+## Current replication package
+
+**When Does Waiting to Replace an Electric Vehicle Battery Cut Emissions?**
+
+[Download the ZIP](replication-field/EV_Battery_Replication.zip) · [Browse code, inputs and results](replication-field/analysis/) · [Run and verify the analysis](replication-field/)
+
+The current package includes the laboratory matching workflow, FASTSim drive cycles, an independent field comparison and 28 numerical result tables. Its [source manifest](replication-field/analysis/prepare/sources.json) identifies the five original archives required for the full rebuild. The quick run uses the supplied derived data.
+
+The sections below document earlier versions of the study. Their files and links remain available for comparison.
+
+## Earlier revision
 
 **Electric Vehicle Battery Replacement: Investment Timing and Life Cycle Carbon Emissions**
 
-[Download the final replication package](replication/EV_Battery_Final_Replication.zip) or [browse the analysis scripts and results](replication/revision/). The [replication instructions](replication/README.md) list the input sources, the two original laboratory files to acquire and the execution order. The package reproduces the duty curves, early replacement sensitivity, stationary storage break-even thresholds and energy-boundary checks.
+[Download the earlier replication package](replication/EV_Battery_Final_Replication.zip) or [browse the analysis scripts and results](replication/revision/). The [replication instructions](replication/README.md) list the input sources, the two original laboratory files to acquire and the execution order. The package reproduces the duty curves, early replacement sensitivity, stationary storage break-even thresholds and energy-boundary checks.
 
 ## Original submission
 
