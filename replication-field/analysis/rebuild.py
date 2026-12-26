@@ -28,7 +28,7 @@ def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('--raw',type=Path,default=ROOT/'raw')
     a.add_argument('--out',type=Path,default=ROOT/'build')
-    a.add_argument('--download',action='store_true',help='Get any missing source archives (around 1.51 GB total).')
+    a.add_argument('--download',action='store_true',help='Get any missing source archives (around 1.75 GB total).')
     a.add_argument('--mode',choices=['all','lab','quick'],default='all')
     opt=a.parse_args()
     raw=opt.raw.resolve();dest=opt.out.resolve()
@@ -56,6 +56,18 @@ def main():
     for file in new:
         if digest(inputs/file)!=digest(ROOT/'inputs'/file):raise ValueError('Input mismatch: '+file)
     for name in ('reproduce','field','figures','verify'):
+        if name=='figures':
+            fd=dest/'field_checks'
+            shutil.copytree(ROOT/'field_checks',fd,ignore=shutil.ignore_patterns('results','__pycache__'))
+            sub=fd/'inputs'
+            if opt.mode=='all':
+                for file in ['registrations.csv','session_flow.csv','sessions.csv']:(sub/file).unlink()
+                subprocess.run([sys.executable,str(fd/'extract.py'),str(raw)]+(['--download'] if opt.download else []),check=True)
+            shutil.copyfile(inputs/'fastsim.csv',sub/'fastsim.csv')
+            for file in ['survival.csv','annual_factors.csv']:shutil.copyfile(dest/'results'/file,sub/file)
+            import pandas as pd
+            pd.read_csv(dest/'results/decomposition.csv').query('year==2025 and d==1').to_csv(sub/'decomposition.csv',index=False,float_format='%.12g')
+            for prog in ['analyse.py','verify.py']:subprocess.run([sys.executable,str(fd/prog)],check=True)
         f=name+'.py';shutil.copyfile(ROOT/f,dest/f)
         subprocess.run([sys.executable,str(dest/f)],check=True,cwd=dest)
     ref={p.name for p in (ROOT/'results').glob('*.csv')}
@@ -63,11 +75,15 @@ def main():
     if got!=ref:raise ValueError(str(ref^got))
     paths=['inputs/'+x for x in new]+['results/'+x for x in sorted(ref)]
     if opt.mode!='quick':paths+=['checks/'+x for x in ['source_checks.csv','cycle_profiles.csv']]
+    extra={p.name for p in (ROOT/'field_checks/results').glob('*.csv')}
+    assert extra=={p.name for p in (fd/'results').glob('*.csv')} and len(extra)==12
+    paths+=['field_checks/results/'+x for x in sorted(extra)]
+    if opt.mode=='all':paths+=['field_checks/inputs/'+x for x in ['registrations.csv','session_flow.csv','sessions.csv']]
     import csv
     with (dest/'comparison.csv').open('w',newline='') as out:
         w=csv.writer(out);w.writerow(['file','reference_sha256','new_sha256','equal'])
         for p in paths:
             r=digest(ROOT/p);v=digest(dest/p);w.writerow([p,r,v,v==r])
             if r!=v:raise ValueError('Byte difference: '+p)
-    print('PASS',opt.mode,len(new),'source tables rebuilt,',len(got),'result tables identical.')
+    print('PASS',opt.mode,len(new)+3*(opt.mode=='all'),'source tables rebuilt,',len(got)+len(extra),'result tables identical.')
 if __name__=='__main__':main()

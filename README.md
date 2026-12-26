@@ -6,7 +6,7 @@
 
 [Download the ZIP](replication-field/EV_Battery_Replication.zip) · [Browse code, inputs and results](replication-field/analysis/) · [Run and verify the analysis](replication-field/)
 
-The current package includes the laboratory matching workflow, FASTSim drive cycles, an independent field comparison and 28 numerical result tables. Its [source manifest](replication-field/analysis/prepare/sources.json) identifies the five original archives required for the full rebuild. The quick run uses the supplied derived data.
+The current release links time to a range shortfall with the emissions comparison. It includes laboratory matching, FASTSim, two separate charging datasets, pack energy tests, British licensed stock, 40 numerical tables and five figures. See the [field methods](replication-field/analysis/field_checks/README.md), [seven equations](replication-field/analysis/equations.tex) and [rebuild log](replication-field/analysis/checks/comparison.csv). The earlier [four-figure release](https://github.com/Sami6639/EV-Battery-Carbon-Replication/tree/2d04d0327df15f4d667ed6ec1dc1b50022f78c73/replication-field) remains accessible.
 
 The sections below document earlier versions of the study. Their files and links remain available for comparison.
 

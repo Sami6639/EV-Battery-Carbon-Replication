@@ -82,11 +82,46 @@ for r,col in [(1,navy),(.75,teal),(.5,amber)]:
 for a0,xl in zip(ax,['Battery-equivalent loss (Wh/km)','Additional burden (g CO₂e/km)']):
     a0.set_xlabel(xl,fontsize=8.5);a0.set_ylim(-255,265);a0.legend(frameon=False,fontsize=7.7,loc='lower left');a0.tick_params(length=0,pad=4,labelsize=8.3)
 ax[0].set_ylabel('Saving from waiting (kg CO₂e)',fontsize=8.4);f.subplots_adjust(wspace=.26)
-save(f,3)
+save(f,4)
 s=read('factor_effects').sort_values('total').tail(8);names=dict(annual='Annual distance',curve='Withdrawal schedule',pen='Extra energy use',b='Substitute burden',rho='Exit multiplier',path='Production pathway',reuse='Vehicle reuse',k='Capacity decline')
 f,ax=plt.subplots(figsize=(6.9,2.83))
 w=np.arange(len(s));ax.barh(w,s.total,color='#A9D2CC',height=.65,label='Total, including interactions');ax.barh(w,s['first'],color=navy,height=.32,label='First order')
 for j,v in enumerate(s.total):ax.text(v+.005,j,f'{v:.1%}',va='center',fontsize=8)
 ax.set(yticks=w,yticklabels=[names[x] for x in s.input],xlim=(0,.41),xticks=[0,.1,.2,.3,.4]);ax.xaxis.set_major_formatter(PercentFormatter(1,0));ax.tick_params(length=0,pad=4,labelsize=8.7)
 ax.legend(loc='upper center',bbox_to_anchor=(.5,1.18),frameon=False,ncol=2,fontsize=8.3);ax.set_xlabel('Share of variation over the specified factorial design',fontsize=8.8)
-save(f,4)
+save(f,5)
+
+sub=P/'field_checks/results'
+cars=pd.read_csv(sub/'vehicle_profiles.csv')
+packs=pd.read_csv(sub/'pack_retention.csv')
+cut=pd.read_csv(sub/'route_screen.csv').query("route==400 and resistance_ratio==1 and design=='rated' and threshold_shift==0").iloc[0].required_fraction*100
+f=plt.figure(figsize=(7.28,4.18))
+gs=f.add_gridspec(2,2,height_ratios=[2.45,1.03],hspace=.88,wspace=.33)
+a,b=f.add_subplot(gs[0,0]),f.add_subplot(gs[0,1])
+years=[2019,2020,2021]
+v=cars[['share_rated_'+str(y) for y in years]].to_numpy()*100
+for ax in (a,b):
+    ax.grid(axis='y',lw=.5,color=grey);ax.set_axisbelow(True)
+    ax.axhline(cut,color=amber,lw=1.2,ls='--',zorder=2)
+a.set_title('A   Charge proxy (% of rated Ah)',pad=10)
+a.plot(years,v.T,color='#97aeb8',lw=.75,alpha=.8)
+a.plot(years,np.median(v,axis=0),'o-',lw=2.2,color=teal)
+for x,y in zip(years,np.median(v,axis=0)):a.text(x,y+2.2,f'{y:.1f}',ha='center',color=teal,weight='bold',bbox=dict(fc='white',ec='none',pad=.7))
+a.set_xticks(years);a.set_xlabel('August–October');a.set_xlim(2018.73,2021.26)
+a.set_ylim(min(74,v.min()-1),max(98,v.max()+1))
+b.set_title('B   C3 energy (% of initial kWh)',pad=10)
+for col,c,m,ls in zip(packs.columns[1:],[navy,teal,'#705794','#596671'],['o','s','^','D'],['-','-.',':','--']):
+    b.plot(packs.miles/1000,packs[col]*100,marker=m,c=c,ls=ls,lw=1.45,ms=4,mfc='white',label=col.split('_')[1])
+b.set_xlabel('Distance (thousand miles)');b.set_xticks(range(0,51,10))
+b.legend(ncol=2,frameon=False,loc='lower left',handlelength=1.7,fontsize=8,columnspacing=1)
+c=f.add_subplot(gs[1,:])
+c.set_title('C   Mean saving before reuse across 20 profiles (kg CO₂e)',pad=7)
+c.set_xlim(-134,318);c.set_ylim(-.62,1.6);c.axis('off')
+g=pd.read_csv(sub/'constrained_one_year.csv').query("schedule=='width45' and r==1.5").set_index('profile')
+for y,profile,label,color in [(1,'flat_decline_1_5pp','Fixed annual loss',navy),(0,'rated','Charging profiles',teal)]:
+    row=g.loc[profile]
+    c.text(-134,y,label,va='center')
+    c.barh(y,row.illustrative_average_kg,height=.57,color=color)
+    c.text(row.illustrative_average_kg+6,y,f'{row.illustrative_average_kg:.0f}',va='center',weight='bold',color=color)
+    c.text(318,y,f'{row.pass1:.0f}/{row.n:.0f} wait',ha='right',va='center',fontsize=8.5)
+save(f,3)

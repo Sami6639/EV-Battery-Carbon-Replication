@@ -20,7 +20,7 @@ assert len(r('continuous_storage'))==4608 and r('continuous_storage').lo.min()>1
 assert r('storage_thresholds','inputs').roots.sum()==3
 fac=r('factorial');assert len(fac)==2**15 and (fac.net<0).sum()==5848
 assert len(r('factor_effects'))==15 and len(r('annual_factors'))==26
-assert len(list((root/'figures').glob('*.pdf')))==4
+assert len(list((root/'figures').glob('*.pdf')))==5
 print('All reference, trajectory, policy, storage and factorial checks passed.')
 # Cross-check selection, eligibility, ages, output and policy totals from the saved tables.
 g=r('measured_gate')

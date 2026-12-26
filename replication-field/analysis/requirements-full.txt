@@ -46,3 +46,5 @@ types-seaborn==0.13.2.20261217
 typing_extensions==4.16.0
 tzdata==2026.6
 wcwidth==0.9.6
+lxml==6.1.1
+libarchive-c==5.3
