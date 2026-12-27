@@ -98,12 +98,12 @@ def main():
             assert (dest/'figures'/f'Figure_{idx}.{suffix}').stat().st_size>1000
     import csv
     extra_check=sorted(p.name for p in (dest/'validation/results').glob('*.csv'))
-    assert len(extra_check)==11
+    assert len(extra_check)==14
     paths+=['validation/results/'+x for x in extra_check]
     with (dest/'comparison.csv').open('w',newline='') as out:
         w=csv.writer(out);w.writerow(['file','reference_sha256','new_sha256','equal'])
         for p in paths:
             r=digest(ROOT/p);v=digest(dest/p);w.writerow([p,r,v,v==r])
             if r!=v:raise ValueError('Byte difference: '+p)
-    print('PASS',opt.mode,len(paths),'files identical, 40 core results, 8 additional results, 11 audit outputs, 5 tables and 5 figures produced.')
+    print('PASS',opt.mode,len(paths),'files identical, 40 core results, 8 additional results, 14 audit outputs, 5 tables and 5 figures produced.')
 if __name__=='__main__':main()

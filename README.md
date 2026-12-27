@@ -4,7 +4,7 @@
 
 This analysis uses 311 charging measurements, 3,142 matched checks on 228 cells and two separate vehicle panels. The policy model compares equal travel and, where relevant, equal storage output. The data do not identify how replacement changes vehicle retirement.
 
-Five [additional tables](replication-311/analysis/validation/results/) cover the conversion threshold, overlapping eligibility at 399–401 km, alternative initial retention, laboratory timing resolution and matched internal loss comparisons. The current quick run matched 71 files. The earlier source-based run remains documented separately.
+Five [additional tables](replication-311/analysis/validation/results/) cover the conversion threshold, overlapping eligibility at 399–401 km, alternative initial retention, laboratory timing resolution and matched internal loss comparisons. The [withdrawal bound](replication-311/analysis/validation/withdrawal.md) adds a proof and three checks for equation (8). Before reuse at an extra 50 g CO₂e/km, the minimum saving across 108 early-exit settings is 62.94 kg under a common protective effect that cannot strengthen after installation. The analysis also reports 18 planned-service settings separately. The current quick run matched 74 files. The earlier source-based run remains documented separately.
 
 Extract the ZIP in an empty directory. For the short run use Python 3.12 with the included requirements.
 
@@ -15,7 +15,7 @@ python rebuild.py --mode quick --out quick-check
 
 See the [complete instructions](replication-311/analysis/README.md) for the full source reconstruction, limitations and input licences. [Charging audit](replication-311/analysis/charger/README.md) · [Field methods](replication-311/analysis/field_checks/) · [Additional checks](replication-311/analysis/validation/results/)
 
-ZIP SHA-256   `ae4ee3bc1585f03f5a66fc41f57db8552a84ad1cee9da3d9a6d27fdc184c222c`
+ZIP SHA-256   `b66ab3a476b981259dff5357dff72b2fbe430e69aa072104a6b3f6588345a5a0`
 
 ## Archived versions
 

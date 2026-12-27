@@ -206,3 +206,68 @@ for rec in read('results/loss_stress'):
 require(len(loss)==len(set(tuple(r[:3]) for r in loss))==12,'Two loss levels, two paths and three grids')
 write('loss_comparison',['multiple','production','grid','increment_Wh_per_km','delay_net_kg','class_50kg'],sorted(loss))
 print('Verified Table 5 conversion threshold, local route overlap, retention anchors, event resolution and paired internal losses.')
+
+# Equation (8). Derive everything from the annual schedules and energy inputs.
+# The previous 11 outputs and the original model are left intact.
+from itertools import product
+curves = ['width35','width45','width55','GB_15','GB_18','GB_21','planned']
+schedules = read('results/survival')
+require([int(r['years_after_conditioning']) for r in schedules]==list(range(11)), 'Calendar order')
+def one_year(r):
+    return int(r['year'])==2025 and int(r['d'])==1
+reference = {(r['curve'],r['path'],r['grid'],f(r,'r')):f(r,'delta')
+             for r in read('results/decomposition') if one_year(r)}
+require(len(reference)==126,'Expected 7 x 2 x 3 x 3 common-risk entries')
+def km_gap(h,m):
+    # Years 0,...,9 use start-of-year status. The final exit has no further travel.
+    now=wait=1.
+    gap=0.
+    for t in range(9):
+        now *= 1-h[t]*m[t]
+        wait *= 1-h[t]*(1. if t==0 else m[t-1])
+        gap += now-wait
+    return L*gap
+def row6(values):
+    return [round(z,6) if isinstance(z,float) else z for z in values]
+cells8=[]; summaries=[]; diagnostics=[]
+for curve in curves:
+    surv=[f(r,curve) for r in schedules]
+    h=[1-v/u for u,v in zip(surv,surv[1:])]
+    require(surv[0]==1 and all(0<=v<=1 for v in h),'Bad survival schedule')
+    xmax=9*L*h[0]
+    check(km_gap(h,[0]*10),xmax)
+    check(km_gap(h,[1]*10),0)
+    # Cross-check all 4 common test multipliers against the original program.
+    for r in read('results/matched_distance'):
+        if int(r['d'])==1 and r['curve']==curve and r['path']=='SPS' and f(r,'b')==0:
+            check(km_gap(h,[f(r,'rho')]*10),f(r,'makeup_km'))
+    # The mathematical bound covers a continuum of nondecreasing multipliers.
+    # These enumerations are implementation checks only.
+    checks=[km_gap(h,[rho/100]*d+[1.]*(10-d))
+            for d,rho in product(range(1,11),range(101))]
+    require(max(checks)<=xmax+1e-7 and len(checks)==1010,'Unexpected service difference')
+    # Outside the maintained class: protection only starts after one year.
+    late=km_gap(h,[1.]+[0.]*9)
+    diagnostics.append(row6([curve,len(checks),min(checks),max(checks),xmax,late,late>xmax+1e-7]))
+    lowers=[]
+    for path,g,r in product(['SPS','SDS'],['HighRECost','LowRECost','MidCase'],[1.1238,1.5,2.]):
+        prices=[K*f(t,'NMC811_'+path) for t in factors[:2]]
+        operating=L*ell*(r-1)*f(factors[0],g)/eta
+        d0=prices[0]-surv[1]*prices[1]-operating
+        check(d0,reference[curve,path,g,r])
+        bounds=[d0-b/1000*xmax for b in [50,100,200]]
+        lowers.append(bounds[0])
+        cells8.append(row6([curve,path,g,r,h[0],xmax,d0,*bounds]))
+    summaries.append(row6([curve,len(lowers),xmax,min(lowers),max(lowers),
+                           sum(x>50 for x in lowers),sum(abs(x)<=50 for x in lowers)]))
+require(len(cells8)==126 and len(summaries)==7,'Wrong design')
+require(all(row[5]==18 for row in summaries[:6]),'Wrong 108-case result')
+require(summaries[-1][2]==0 and summaries[-1][6]>0,'Planned-service check')
+require(any(r[-1] for r in diagnostics[:-1]),'Delayed-onset exception lost')
+write('withdrawal_bounds',['schedule','production','grid','resistance_ratio','first_year_exit',
+      'max_extra_substitute_km','common_saving_kg','lower_50g_kg','lower_100g_kg','lower_200g_kg'],cells8)
+write('withdrawal_summary',['schedule','settings','max_extra_substitute_km','min_lower_50g_kg',
+      'max_lower_50g_kg','above_50kg','within_50kg'],summaries)
+write('withdrawal_diagnostics',['schedule','profiles_checked','min_gap_km','max_gap_km','analytical_limit_km',
+      'outside_class_lagged_effect_km','outside_class_exceeds_limit'],diagnostics)
+print('Verified withdrawal bounds: 108 early-exit and 18 planned-service settings, 7070 implementation checks.')
