@@ -123,3 +123,86 @@ for row in service:
     check(f(row,'car_km')+f(row,'substitute_km'),L if f(row,'year')<2035 else 0)
     check(f(row,'recovered_kWh')+f(row,'reference_kWh'),K*.8*200)
 print('Verified 185 cell decisions, 152 matched comparisons, 20 seasonal profiles, 100 distance profiles, 160 storage contrasts, 32,768 scenarios and 384 service rows.')
+
+# Matched checks for the three research questions. Work at full input precision.
+# (1) Conversion burden, Table 5. At inspection only, the later purchase
+# cannot supply this order. Only a positive net storage credit is used.
+gross=.50*K*.80*.80*100*6*f(factors[0],'LFP_SPS')/1600
+cross=gross-base
+require(base>50 and cross>50,'The illustrative tolerance must straddle the crossing')
+conversions=[]
+for cost in (100,cross-50,cross,300,cross+50,gross):
+    delta=base-max(0,gross-cost)
+    if cost in (100,300):
+        hit=[o for o in orders if key(o)==[0,.9,cost,1600]]
+        require(len(hit)==1,'Unmatched Table 5 scenario')
+        check(delta,f(hit[0],'half'))
+    d=round(delta,6)
+    conversions.append([round(x,6) for x in (cost,gross,base,delta)]+[region(d,50)])
+write('conversion_threshold',['conversion_kg','gross_avoided_production_kg','delay_before_storage_kg','delay_net_kg','class_50kg'],conversions)
+# (2) Sessions repeated within cars. Keep the same 20 profiles as distance varies.
+from collections import defaultdict
+samples=defaultdict(list)
+for v in read('field_checks/inputs/sessions'):
+    year,month=divmod(int(v['stamp']),100)
+    if 8<=month<=10 and f(v,'end')-f(v,'start')>=40-1e-8 and v['capacity_Ah']:
+        samples[v['id'],year].append(f(v,'capacity_Ah'))
+require(len(samples)==60 and min(map(len,samples.values()))>=5 and sum(map(len,samples.values()))==4009,'Session selection')
+pres=[]
+for car in cars:
+    q=[st.median(samples[car['id'],y])/145 for y in (2019,2020,2021)]
+    for y,item in enumerate(q,2019):check(item,f(car,'share_rated_'+str(y)))
+    pres.append(q)
+meanloss=st.mean(a-b for a,b,c in pres)
+routes=[]
+for km in [399,400,401]:
+    cut=km*(e+.5*ell)/(.9*K)
+    def eligible(fn):
+        return {i for i,(a,b,c) in enumerate(pres) if a>=cut and fn(a,b)>=cut}
+    fixed=eligible(lambda a,b:a-.015)
+    avg=eligible(lambda a,b:a-meanloss)
+    own=eligible(lambda a,b:b)
+    loo=eligible(lambda a,b:a-(len(pres)*meanloss-(a-b))/(len(pres)-1))
+    routes.append([km,round(cut,9),len(fixed),len(avg),len(own),len(avg&own),len(avg^own),len(loo),len(loo&own)]+
+                  [round(len(group)*base/len(pres),6) for group in (fixed,avg,own)])
+require([r[2:6] for r in routes]==[[20,8,5,2],[20,4,5,0],[20,0,5,0]],'Route sensitivity')
+write('route_overlap',['km','required_fraction','fixed','mean','individual','shared_mean_individual','different_decisions','leave_one_out_mean','shared_loo_individual','fixed_kg_per_profile','mean_kg_per_profile','individual_kg_per_profile'],routes)
+anchors=[]
+for start in [.88,.90,.92]:
+    cut=400*(e+.5*ell)/(.9*K)
+    n=sum(start>=cut and start*b/a>=cut for a,b,c in pres)
+    anchors.append([start,n,round(n*base/len(pres),6)])
+require([row[1] for row in anchors]==[0,2,6],'Seasonal anchors')
+write('initial_retention',['initial_fraction','eligible','mean_kg_all_20'],anchors)
+# (3) Interval widths for observed events only, cross-checked against paired tests.
+hist=defaultdict(list)
+for v in read('inputs/pairs'):
+    hist[v['cell_key']].append((f(v,'timestamp_s'),pass_now(f(v,'q'),f(v,'r10_rel'))))
+gaps=[]
+events={v['cell']:v for v in read('results/first_breach') if f(v,'km')==400 and f(v,'observed')==1}
+for cell,obs in hist.items():
+    obs.sort()
+    idx=next((i for i,(_,ok) in enumerate(obs) if not ok),None)
+    if idx is None:continue
+    require(idx>0 and cell in events,'Unbracketed observation')
+    gap=(obs[idx][0]-obs[idx-1][0])/86400
+    check(gap,f(events[cell],'right_day')-f(events[cell],'left_day'))
+    gaps.append(gap)
+require(len(hist)==228 and len(gaps)==len(events)==166,'Event count')
+write('event_resolution',['cells','observed','no_observed_shortfall','median_width_days','width_over_30_days'],
+      [[len(hist),len(gaps),len(hist)-len(gaps),round(st.median(gaps),6),sum(t>30 for t in gaps)]])
+# (4) Planned service. Pair grids and manufacturing paths, varying only the
+# extra loss above fresh demand. The nominal resistance ratio is 1.5.
+loss=[]
+for rec in read('results/loss_stress'):
+    if rec['curve']!='planned' or abs(f(rec,'annual')-L)>1e-5:continue
+    for multiple in (1,10):
+        pen=.5*ell*1000*multiple
+        if abs(f(rec,'pen')-pen)>1e-7:continue
+        g=rec['g'];path=rec['path'];name='NMC811_'+path
+        delta=K*(f(factors[0],name)-f(factors[1],name))-L*pen/1000*f(factors[0],g)/eta
+        check(delta,f(rec,'net'))
+        loss.append([multiple,path,g,round(pen,9),round(delta,6),region(delta,50)])
+require(len(loss)==len(set(tuple(r[:3]) for r in loss))==12,'Two loss levels, two paths and three grids')
+write('loss_comparison',['multiple','production','grid','increment_Wh_per_km','delay_net_kg','class_50kg'],sorted(loss))
+print('Verified Table 5 conversion threshold, local route overlap, retention anchors, event resolution and paired internal losses.')

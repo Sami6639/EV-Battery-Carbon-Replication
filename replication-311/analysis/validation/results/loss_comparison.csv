@@ -1,0 +1,13 @@
+multiple,production,grid,increment_Wh_per_km,delay_net_kg,class_50kg
+1,SDS,HighRECost,0.305954746,103.006194,wait
+1,SDS,LowRECost,0.305954746,102.988628,wait
+1,SDS,MidCase,0.305954746,102.994688,wait
+1,SPS,HighRECost,0.305954746,41.664204,within_band
+1,SPS,LowRECost,0.305954746,41.646638,within_band
+1,SPS,MidCase,0.305954746,41.652698,within_band
+10,SDS,HighRECost,3.059547456,90.539377,wait
+10,SDS,LowRECost,3.059547456,90.363719,wait
+10,SDS,MidCase,3.059547456,90.424318,wait
+10,SPS,HighRECost,3.059547456,29.197387,within_band
+10,SPS,LowRECost,3.059547456,29.021728,within_band
+10,SPS,MidCase,3.059547456,29.082327,within_band

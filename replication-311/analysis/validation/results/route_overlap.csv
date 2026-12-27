@@ -1,0 +1,4 @@
+km,required_fraction,fixed,mean,individual,shared_mean_individual,different_decisions,leave_one_out_mean,shared_loo_individual,fixed_kg_per_profile,mean_kg_per_profile,individual_kg_per_profile
+399,0.851314813,20,8,5,2,9,8,2,218.167534,87.267014,54.541884
+400,0.853448434,20,4,5,0,9,4,0,218.167534,43.633507,54.541884
+401,0.855582055,20,0,5,0,5,0,0,218.167534,0.0,54.541884

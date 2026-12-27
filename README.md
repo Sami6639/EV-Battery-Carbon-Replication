@@ -1,8 +1,10 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
-[Download the complete package](replication-311/EV_Battery_Replication.zip) · [Instructions and data sources](replication-311/analysis/) · [Rebuild comparison](replication-311/analysis/checks/comparison.csv) · [Plots](replication-311/analysis/figures/) · [Tables](replication-311/analysis/tables/) · [Equations](replication-311/analysis/equations.tex)
+[Download the complete package](replication-311/EV_Battery_Replication.zip) · [Instructions and data sources](replication-311/analysis/) · [Rebuild comparison](replication-311/analysis/checks/quick_comparison.csv) · [Plots](replication-311/analysis/figures/) · [Tables](replication-311/analysis/tables/) · [Equations](replication-311/analysis/equations.tex)
 
 This analysis uses 311 charging measurements, 3,142 matched checks on 228 cells and two separate vehicle panels. The policy model compares equal travel and, where relevant, equal storage output. The data do not identify how replacement changes vehicle retirement.
+
+Five [additional tables](replication-311/analysis/validation/results/) cover the conversion threshold, overlapping eligibility at 399–401 km, alternative initial retention, laboratory timing resolution and matched internal loss comparisons. The current quick run matched 71 files. The earlier source-based run remains documented separately.
 
 Extract the ZIP in an empty directory. For the short run use Python 3.12 with the included requirements.
 
@@ -13,7 +15,7 @@ python rebuild.py --mode quick --out quick-check
 
 See the [complete instructions](replication-311/analysis/README.md) for the full source reconstruction, limitations and input licences. [Charging audit](replication-311/analysis/charger/README.md) · [Field methods](replication-311/analysis/field_checks/) · [Additional checks](replication-311/analysis/validation/results/)
 
-ZIP SHA-256   `31cc50bc3254728270512e083ae236e8fabca6e4ee0f52349b4b1f889f14aea4`
+ZIP SHA-256   `ae4ee3bc1585f03f5a66fc41f57db8552a84ad1cee9da3d9a6d27fdc184c222c`
 
 ## Archived versions
 
