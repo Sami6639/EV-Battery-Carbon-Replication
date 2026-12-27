@@ -136,3 +136,62 @@ v=save('loss_by_schedule',rows)
 assert v.positive.tolist()==[36,3,22,3] and v.above_50.tolist()==[18,3,3,0]
 assert np.allclose(v.minimum_kg.iloc[[0,2]],read('validation/results/energy_exit_summary').min_kg.iloc[-2:])
 print('Verified conversion loads, efficiency boundaries, comparable strategies and separate loss scenarios.')
+
+# Cross the route test with the three pre-existing charging summaries.
+# Retain the 185 inspection histories and the wall-energy reference. A
+# common charger estimate applies to both policies within each comparison.
+assert len(chargers)==311 and chargers.sheet_row.nunique()==36 and chargers.current_A.nunique()==14
+methods = {
+    'pooled': eta,
+    'unit': chargers.groupby('sheet_row').Efficiency.median().median()/100,
+    'current': chargers.groupby('current_A').Efficiency.median().median()/100
+}
+rows = []
+for method, efficiency in methods.items():
+    demand = .270072194 * efficiency / 1.609344
+    for distance, rate in product((399,400,401),(.01,.015,.02)):
+        # Test every year end, separately from the endpoint shortcut above.
+        installed = capacity*.9*(h.q-rate)/(demand+penalty)
+        successor = capacity*.9*(1-rate*np.arange(1,11))/demand
+        passes = installed.ge(distance)
+        delayed = passes & (successor[:9] >= distance).all()
+        immediate = (successor >= distance).all()
+        rows.append(dict(weighting=method, charging_fraction=efficiency,
+                         battery_Wh_km=demand*1000, route_km=distance,
+                         decline_pp=rate*100, histories=len(h),
+                         immediate_year10_km=successor[-1],
+                         deferred_year10_km=successor[-2],
+                         incumbent_year1=passes.sum(),deferred_feasible=delayed.sum(),
+                         immediate_feasible=immediate,comparable=(delayed & immediate).sum()))
+cross = save('route_charging',rows)
+pd.testing.assert_frame_equal(cross[cross.weighting=='pooled'][r.columns],r,rtol=1e-10,atol=1e-10)
+test = cross.query('decline_pp==1.5 and route_km==399')
+assert test.comparable.tolist()==[141,0,0]
+assert test.immediate_year10_km.round(2).tolist()==[399.21,395.30,398.75]
+assert cross.query('decline_pp==1 and route_km==400').comparable.tolist()==[142,133,141]
+assert cross.query('decline_pp==1.5 and route_km==400').comparable.sum()==0
+
+# Only the two endpoint outputs contribute to the 16,384 deadline pairs.
+life = read('validation/results/commissioning_life')
+ends = life.loc[life.lifetime_kWh_per_kWh.isin([1280,4800])].sort_values('lifetime_kWh_per_kWh')
+assert ends.pairs.tolist()==[8192,8192]
+assert ends.wait_in_2026_beyond_50.tolist()==[3390,48]
+for col in ('pairs','sign_switches','wait_in_2026_beyond_50','buy_in_2026_beyond_50'):
+    assert ends[col].sum()==baseline[col]
+assert ends.buy_in_2026_beyond_50.sum()==0
+
+# Four possible decision rules are discussed. Figure 3C compares the mean
+# and individual rules at the reference route. Check the adjacent routes.
+route = read('validation/results/route_overlap').set_index('km')
+assert route.loc[399,'shared_mean_individual']==2
+assert route.loc[401,['fixed','mean','individual']].tolist()==[20,0,5]
+
+# Figure 4A plots one point per schedule, not the whole range.
+dec = read('results/decomposition').query('year==2025 and d==1 and r==1.5')
+for curve, limits in [('width45',[47.9,59.5,48.1]), ('planned',[9.4,23.1,9.4])]:
+    sub = dec[dec.curve==curve]
+    assert len(sub)==6 and not sub.duplicated(['path','grid']).any()
+    v = sub.breakeven_Wh
+    example = sub.query("path=='SPS' and grid=='MidCase'").breakeven_Wh.item()
+    assert np.round([v.min(),v.max(),example],1).tolist()==limits
+print('Verified route and charging weights, deadline counts by lifetime output, adjacent routes and Figure 4A.')
