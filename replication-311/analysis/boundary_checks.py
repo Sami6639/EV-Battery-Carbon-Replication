@@ -1,0 +1,138 @@
+"""Separate the storage, route and withdrawal boundaries of the one-year decision."""
+from pathlib import Path
+from itertools import product
+import numpy as np
+import pandas as pd
+
+root = Path(__file__).resolve().parent
+def read(path):
+    return pd.read_csv(root/(path+'.csv'))
+def save(name, data):
+    frame = pd.DataFrame(data)
+    frame.to_csv(root/'validation/results'/(name+'.csv'), index=False, float_format='%.12g')
+    return frame
+
+capacity = 77.413145
+km = 10729.496448
+chargers = read('checks/charging_measurements')
+eta = chargers.Efficiency.median()/100
+pulse = read('inputs/fastsim').fresh_storage_loss_kwh_per_km.iloc[-1]
+calendar = read('results/annual_factors').set_index('calendar_year')
+survival = read('results/survival').iloc[1, 1:]
+s1 = survival.width45
+power = calendar.loc[2025:2030, 'MidCase'].to_numpy()
+travel = (capacity*(calendar.NMC811_SPS[2025] - s1*calendar.NMC811_SPS[2026])
+          - km*pulse*.5*power[0]/eta)
+assert abs(travel-218.167534411)<1e-6
+
+# The reference pack differs in design, chemistry and conversion work.
+# Proportional scaling is a stress test, not a calibration or upper limit.
+scaled = 88.1*capacity/11.4
+fac = read('results/factorial')
+# At alpha=0 no storage earns credit in the factorial. Other outlets, travel
+# and recycling are already in 'net'. Keep one copy of the 13 other factors.
+x = fac.loc[(fac.alpha==0) & (fac.processing==100)].reset_index(drop=True)
+keys = [k for k in fac.columns[:15] if k not in ('alpha','processing')]
+assert len(keys)==13 and not x.duplicated(keys).any() and len(x)==8192
+base = fac.loc[(fac.alpha==0) & (fac.processing==300)].reset_index(drop=True)
+pd.testing.assert_frame_equal(base[keys+['net']], x[keys+['net']])
+
+def extra_credit(year, q, load):
+    energy = 80*capacity*q*x.yield_
+    def factor(chem):
+        return np.where(x.path=='SPS', calendar.loc[year,chem+'_SPS'],
+                        calendar.loc[year,chem+'_SDS'])
+    grid = np.where(x.g=='HighRECost', calendar.HighRECost.loc[year:year+5].sum(),
+                    calendar.LowRECost.loc[year:year+5].sum())
+    store = .5*6*energy*factor('LFP')/x.N - load - energy*grid*(1/x.eff-1/.9)
+    resale = x.reuse*capacity*factor('NMC811')*np.maximum(0, (q-.85)/.15)
+    return np.maximum(0, store-resale)
+
+out = []
+for f in (100, 300, scaled):
+    # In 2026 the old pack is released under deferral even on vehicle exit.
+    # Under immediate purchase the successor is available only on first exit.
+    prob = np.where(x.curve=='planned',0.,1-s1)*x.rho
+    u = x.net-extra_credit(2025,.8,f)
+    v = x.net+extra_credit(2026,.8-x.k,f)-prob*extra_credit(2026,1-x.k,f)
+    out.append(dict(conversion_kg=f, scaled_stress=f==scaled, pairs=len(x),
+                    sign_switches=(u*v<0).sum(),
+                    wait_2026_beyond_50=((u < -50)&(v > 50)).sum(),
+                    buy_2026_beyond_50=((u > 50)&(v < -50)).sum()))
+a=save('conversion_load',out)
+assert a.sign_switches.tolist()==[2372,1650,48]
+assert a.wait_2026_beyond_50.tolist()==[2088,1350,0] and a.buy_2026_beyond_50.sum()==0
+baseline=read('validation/results/commissioning_pairs').iloc[0]
+assert a.sign_switches.iloc[:2].sum()==baseline.sign_switches
+assert a.wait_2026_beyond_50.iloc[:2].sum()==baseline.wait_in_2026_beyond_50
+
+# Table 5, half displacement. Choose no storage when its net credit is negative.
+gross=.5*6*80*capacity*.8*calendar.LFP_SPS[2025]/1600
+zero=gross-travel
+def margin(f):
+    return travel-max(0,gross-f)
+bal=save('conversion_balance',[
+    dict(conversion_kg=f, avoided_kg=gross, travel_kg=travel, net_credit_kg=max(0,gross-f),
+         waiting_saving_kg=margin(f), classification='within' if abs(margin(f))<=50+1e-8
+         else ('wait' if margin(f)>0 else 'replace'))
+    for f in (100, zero-50, zero, 300, zero+50, gross, scaled)])
+assert np.allclose(bal.waiting_saving_kg.iloc[:6],
+                   read('validation/results/conversion_threshold').delay_net_kg,atol=1e-6,rtol=0)
+assert np.isclose(bal.waiting_saving_kg.iloc[-1],travel)
+
+# PNNL-33283 Table 4.4, 2021 LFP. Keep delivered output fixed. A common
+# multiplicative AC conversion factor scales both DC round-trip efficiencies.
+# No conversion term is added twice. This is an illustrative system boundary.
+ac=.8259/.8955
+rows=[]
+for factor,reference,old in product((1.,ac),(.90,.8955),(.88,.89,.90)):
+    extra=80*capacity*.8*power.sum()*(1/(old*factor)-1/(reference*factor))
+    delta=travel-max(0,gross-100-extra)
+    rows.append(dict(common_factor=factor,reference_dc=reference,recovered_dc=old,
+                     reference_effective=reference*factor,recovered_effective=old*factor,
+                     additional_electricity_kg=extra,waiting_saving_kg=delta,
+                     within_50=abs(delta)<=50))
+b=save('grid_boundary',rows)
+assert np.allclose(b.waiting_saving_kg.iloc[[0,1,6,7]],[57.87,-58.33,77.24,-48.75],atol=.005)
+assert np.allclose(b.waiting_saving_kg.iloc[[2,8]],margin(100))
+assert np.allclose(b.waiting_saving_kg.iloc[[3,4]],[7.05739137,-109.13797599])
+
+# End-of-year checks suffice under monotone annual capacity decline with
+# constant resistance and demand. Use the same 185 inspection histories.
+h = read('inputs/pairs').sort_values(['cell_key','timestamp_s'])
+h = h.loc[h.q<=.9].drop_duplicates('cell_key')
+assert len(h)==185
+penalty = pulse*(h.r10_rel-1).clip(lower=0)
+rows=[]
+for distance,annual_loss in product((399,400,401),(.01,.015,.02)):
+    e = .270072194*eta/1.609344
+    first = capacity*.9*(h.q-annual_loss)/(e+penalty)
+    now = capacity*.9*(1-10*annual_loss)/e
+    later = capacity*.9*(1-9*annual_loss)/e
+    delay_ok = (first>=distance)&(later>=distance)
+    rows.append(dict(route_km=distance,decline_pp=100*annual_loss,histories=len(h),
+                     immediate_year10_km=now,deferred_year10_km=later,
+                     incumbent_year1=(first>=distance).sum(),deferred_feasible=delay_ok.sum(),
+                     immediate_feasible=now>=distance,comparable=(delay_ok&(now>=distance)).sum()))
+r=save('route_boundary',rows)
+assert r.comparable.iloc[[1,3,4]].tolist()==[141,142,0]
+assert r.deferred_feasible.iloc[4]==138 and not r.immediate_feasible.iloc[4]
+
+# Separate the six planned cases from the 36 per increment with early exit.
+rows=[]
+for intensity in (.115,.162):
+    draw=.270072194*eta/1.609344*intensity*.2/.3
+    for name, schedules in [('early_exit',survival.drop('planned')),('planned',survival[['planned']])]:
+        values=[]
+        for s, path, g in product(schedules, ('SDS','SPS'), ('HighRECost','LowRECost','MidCase')):
+            production=calendar['NMC811_'+path]
+            values.append(capacity*(production[2025]-s*production[2026])
+                          - km*draw*calendar.loc[2025,g]/eta - .05*9*km*(1-s))
+        values=np.array(values)
+        rows.append(dict(extra_Wh_km=1000*draw,schedule=name,settings=len(values),
+                         positive=(values>0).sum(),above_50=(values>50).sum(),
+                         minimum_kg=values.min(),maximum_kg=values.max()))
+v=save('loss_by_schedule',rows)
+assert v.positive.tolist()==[36,3,22,3] and v.above_50.tolist()==[18,3,3,0]
+assert np.allclose(v.minimum_kg.iloc[[0,2]],read('validation/results/energy_exit_summary').min_kg.iloc[-2:])
+print('Verified conversion loads, efficiency boundaries, comparable strategies and separate loss scenarios.')
