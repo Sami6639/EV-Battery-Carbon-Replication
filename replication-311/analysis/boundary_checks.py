@@ -195,3 +195,56 @@ for curve, limits in [('width45',[47.9,59.5,48.1]), ('planned',[9.4,23.1,9.4])]:
     example = sub.query("path=='SPS' and grid=='MidCase'").breakeven_Wh.item()
     assert np.round([v.min(),v.max(),example],1).tolist()==limits
 print('Verified route and charging weights, deadline counts by lifetime output, adjacent routes and Figure 4A.')
+
+# A diagnostic of the corrected charging join. Historical weights enter
+# this comparison only, never the estimates used for recommendations.
+legacy = chargers.Efficiency.repeat(chargers.previous_multiplicity.astype(int))
+assert len(legacy) == 353 and len(chargers) == 311
+comparison = []
+for name, efficiency in [('previous_join', legacy.median()/100), ('source_cells', eta)]:
+    demand = .270072194 * efficiency / 1.609344
+    year10 = capacity * .9 * (1 - 10*.015) / demand
+    year9 = capacity * .9 * (1 - 9*.015) / demand
+    incumbent = capacity*.9*(h.q-.015)/(demand+penalty) >= 400
+    valid = incumbent & (year9 >= 400) & (year10 >= 400)
+    comparison.append((round(year10, 2), int(incumbent.sum()), int(valid.sum())))
+assert comparison == [(400.11, 141, 141), (399.21, 138, 0)]
+assert cross.query("weighting=='pooled' and route_km==400 and decline_pp==1").comparable.item()==142
+print('400 km at 1.5 pp/year, year-ten km, incumbents passing, comparable histories:', comparison)
+
+# One estimate per vehicle per season. The pooled session median is a
+# check on weighting and is not used in the vehicle comparisons.
+sessions = read('field_checks/inputs/sessions')
+season = sessions.loc[(sessions.stamp%100).between(8,10) &
+                      ((sessions.end-sessions.start) >= 40-1e-8)].copy()
+season['year'] = season.stamp//100
+groups = season.groupby(['id','year'])
+assert groups.size().min() >= 5
+profiles = groups.capacity_Ah.median().unstack()/145
+assert profiles.shape == (20,3) and not profiles.isna().any().any()
+assert season.groupby('year').size().tolist() == [2720,426,863]
+recorded = read('field_checks/results/vehicle_profiles').set_index('id')
+for year in profiles:
+    np.testing.assert_allclose(profiles[year], recorded.loc[profiles.index,'share_rated_'+str(year)], atol=1e-7)
+percent = 100*profiles.median()
+pooled = 100*season.groupby('year').capacity_Ah.median()/145
+assert percent.round(1).tolist() == [91.7,84.6,79.9]
+assert round(percent[2020],2) == 84.62 and round(pooled[2020],2) == 84.75
+print('Seasonal medians across vehicles (%):', percent.round(2).to_dict(),
+      'Pooled sessions in 2020 (%):', round(pooled[2020],2))
+
+# Reclassify raw margins independently. A sign change inside the
+# tolerance band is distinct from crossing a decision boundary.
+horizon = read('validation/results/horizon_pairs')
+def classify(amount):
+    return np.select([amount > 50, amount < -50], ['wait','buy'], default='within')
+base_class = classify(horizon.base_kg)
+continued_class = classify(horizon.alternative_kg)
+assert (base_class == horizon.base).all() and (continued_class == horizon.continued).all()
+transitions = pd.crosstab(base_class,continued_class)
+assert transitions.loc['wait','within'] == 2085 and transitions.loc['within','buy'] == 420
+assert len(horizon) == 32768 and (base_class != continued_class).sum() == 2505
+reversed_sign = (horizon.base_kg * horizon.alternative_kg < 0).to_numpy()
+assert reversed_sign.sum() == 687
+assert ((base_class[reversed_sign]=='within') & (continued_class[reversed_sign]=='within')).all()
+print('Changes of decision class: 2085 wait to within, 420 within to buy, 0 direct reversals.')

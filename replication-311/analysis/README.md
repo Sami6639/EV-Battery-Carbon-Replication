@@ -1,5 +1,13 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
+## Charging correction, vehicle weights and decision classes
+
+[Run the checks](boundary_checks.py) through the normal rebuild. They use the existing inputs and print three diagnostics. The 109-file quick comparison and the ten figure files remain unchanged.
+
+* **400 km and the charging correction.** At a loss of 1.5 percentage points per year, the previously duplicated rows imply 400.11 km in year ten for a pack installed immediately. Removing the duplicates gives 399.21 km. Of 185 histories, 138 installed packs still cover the route in year one, but the immediate replacement fails in year ten. There is no matched comparison at that loss rate. At one percentage point per year both strategies remain feasible for 142 histories. The old weights serve only to trace the correction. [Join audit](checks/charging_reconciliation.csv) · [Year-end distances](validation/results/route_charging.csv)
+* **One estimate per car and season.** For each of 20 vehicles take the median of its eligible August–October charge estimates, divide by 145 Ah and take the median across vehicles. The three seasons contain 2,720, 426 and 863 sessions. The vehicle-weighted estimates are 91.7%, 84.6% and 79.9% of rated capacity in 2019, 2020 and 2021. In 2020 the unrounded inputs give 84.62% to two decimal places, against 84.75% when all sessions are pooled. [Vehicle profiles](field_checks/results/vehicle_profiles.csv) · [Session inputs](field_checks/inputs/sessions.csv)
+* **Sign changes and the decision band.** Continuing exit risks through year ten moves 2,085 comparisons from favouring delay into the ±50 kg CO₂e band and 420 from the band to favouring immediate purchase. No case crosses both limits. All 687 sign changes occur among the 6,661 pairs inside the band under both rules. [Transitions](validation/results/horizon_transitions.csv) · [Paired margins](validation/results/horizon_pairs.csv)
+
 ## Four checks on the decision comparisons
 
 [Boundary checks](boundary_checks.py) reproduce the following comparisons from the supplied data. Scenario counts describe this design. They are not estimates of prevalence in a vehicle fleet.

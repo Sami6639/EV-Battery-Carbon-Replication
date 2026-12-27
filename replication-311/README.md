@@ -4,6 +4,8 @@
 
 This analysis uses 311 charging measurements, 3,142 matched checks on 228 cells and two separate vehicle panels. The policy model compares equal travel and, where relevant, equal storage output. The data do not identify how replacement changes vehicle retirement.
 
+[Charging correction, vehicle weights and decision classes](analysis/README.md#charging-correction-vehicle-weights-and-decision-classes) documents how the corrected estimate affects 400 km feasibility, how the 20 vehicles contribute to the seasonal medians and why a change in sign can leave a decision inside the tolerance band.
+
 [Four decision checks](analysis/README.md#four-checks-on-the-decision-comparisons) separate lifetime output, charging estimates, vehicle decision rules and operating losses. Of 3,438 clear switches, 3,390 occurred at 1,280 kWh/kWh and 48 at 4,800. For a 399 km route at 1.5 percentage points of annual loss, only the pooled charging estimate permits a matched comparison. [Lifetime output](analysis/validation/results/commissioning_life.csv) · [Charging and routes](analysis/validation/results/route_charging.csv) · [Vehicle choices](analysis/validation/results/route_overlap.csv) · [Break-even losses](analysis/results/decomposition.csv)
 
 [Conversion and grid losses](analysis/README.md#conversion-grid-losses-and-comparable-decisions) affect the timing result. With half displacement and same-year commissioning, 3,438 of 16,384 comparisons cross both ±50 kg limits at the original 100 and 300 kg conversion loads. In a separate, illustrative 598 kg test, none of 8,192 does. [Conversion loads](analysis/validation/results/conversion_load.csv) · [Grid boundary](analysis/validation/results/grid_boundary.csv) · [Route limits](analysis/validation/results/route_boundary.csv) · [Schedule counts](analysis/validation/results/loss_by_schedule.csv) · [Code](analysis/boundary_checks.py)
@@ -27,4 +29,4 @@ python rebuild.py --mode quick --out quick-check
 
 See the [complete instructions](analysis/README.md) for the full source reconstruction, limitations and input licences. [Charging audit](analysis/charger/README.md) · [Field methods](analysis/field_checks/) · [Additional checks](analysis/validation/results/)
 
-ZIP SHA-256   `f50c61163990b4cb72acba7a248da787b7ecbe08225ff48892be7d784702c6fe`
+ZIP SHA-256   `d5ce71949f58c5ce23e4c4f82a72d82d02386364cd73d4e4b30887d590aa1b4b`
