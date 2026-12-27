@@ -1,0 +1,122 @@
+term,order,share
+curve,1,0.2400079461
+rho,1,0.01796631633
+b,1,0.01881321024
+path,1,0.0389211602
+g,1,1.000006194e-06
+annual,1,0.1803216824
+pen,1,0.1987738187
+k,1,0.008250233677
+N,1,0.0009262319184
+eff,1,0.004657343506
+processing,1,4.62919362e-05
+alpha,1,0.001828844085
+reuse,1,0.01124477685
+yield_,1,3.699771864e-05
+recycle,1,0.0001463611078
+curve x rho,2,0.01796631633
+curve x b,2,0.01881321024
+curve x path,2,0.0003881008772
+curve x g,2,1.130310302e-07
+curve x annual,2,0.009598576653
+curve x pen,2,8.612426176e-27
+curve x k,2,0.001116862425
+curve x N,2,0.0002567465627
+curve x eff,2,6.700630557e-05
+curve x processing,2,1.980154464e-05
+curve x alpha,2,0.0003652232275
+curve x reuse,2,0.0003371351314
+curve x yield_,2,1.425280389e-05
+curve x recycle,2,0.0001463611078
+rho x b,2,0.01881321024
+rho x path,2,1.07287182e-07
+rho x g,2,1.907949511e-09
+rho x annual,2,0.009598576653
+rho x pen,2,2.318037256e-29
+rho x k,2,3.293863003e-05
+rho x N,2,9.703057029e-09
+rho x eff,2,1.660324286e-06
+rho x processing,2,3.208330125e-08
+rho x alpha,2,2.323233428e-07
+rho x reuse,2,3.9962767e-06
+rho x yield_,2,3.981933927e-08
+rho x recycle,2,1.561197454e-27
+b x path,2,2.265925675e-27
+b x g,2,6.14018905e-29
+b x annual,2,0.009598576653
+b x pen,2,4.323692092e-30
+b x k,2,3.690493951e-29
+b x N,2,8.48662847e-30
+b x eff,2,2.214115692e-30
+b x processing,2,5.103190545e-30
+b x alpha,2,4.710655526e-29
+b x reuse,2,3.862262091e-28
+b x yield_,2,7.752734348e-31
+b x recycle,2,2.238234772e-27
+path x g,2,2.324766033e-08
+path x annual,2,6.875605833e-27
+path x pen,2,8.876023382e-27
+path x k,2,3.885143505e-05
+path x N,2,5.491889869e-05
+path x eff,2,2.478082797e-06
+path x processing,2,4.931915737e-06
+path x alpha,2,8.132790875e-05
+path x reuse,2,6.374280566e-05
+path x yield_,2,6.305584677e-06
+path x recycle,2,2.884378344e-28
+g x annual,2,4.236271234e-06
+g x pen,2,7.89082891e-06
+g x k,2,9.606565445e-07
+g x N,2,1.275011373e-05
+g x eff,2,1.50661328e-05
+g x processing,2,6.195349328e-07
+g x alpha,2,1.50661328e-05
+g x reuse,2,6.263759574e-07
+g x yield_,2,1.548875144e-06
+g x recycle,2,6.353864395e-32
+annual x pen,2,0.1014152136
+annual x k,2,6.167277065e-28
+annual x N,2,1.024926479e-29
+annual x eff,2,6.379290774e-29
+annual x processing,2,2.662709706e-29
+annual x alpha,2,1.271343627e-28
+annual x reuse,2,1.59229838e-33
+annual x yield_,2,3.274953974e-28
+annual x recycle,2,6.030052602e-29
+pen x k,2,3.502466287e-29
+pen x N,2,7.724222386e-28
+pen x eff,2,5.958640622e-28
+pen x processing,2,4.495583123e-29
+pen x alpha,2,2.993927592e-27
+pen x reuse,2,1.989571071e-27
+pen x yield_,2,4.045297495e-29
+pen x recycle,2,1.572327151e-27
+k x N,2,0.000922370884
+k x eff,2,7.968145425e-06
+k x processing,2,4.92687316e-06
+k x alpha,2,0.0008251475517
+k x reuse,2,0.008422306579
+k x yield_,2,2.787013234e-06
+k x recycle,2,1.992110202e-28
+N x eff,2,0.003057231942
+N x processing,2,1.238350462e-05
+N x alpha,2,0.0009262319184
+N x reuse,2,0.001044253682
+N x yield_,2,5.89465246e-07
+N x recycle,2,6.465171298e-28
+eff x processing,2,4.278774129e-08
+eff x alpha,2,0.004657343506
+eff x reuse,2,2.795541402e-06
+eff x yield_,2,6.087557358e-05
+eff x recycle,2,5.550615356e-29
+processing x alpha,2,4.62919362e-05
+processing x reuse,2,4.967931726e-06
+processing x yield_,2,1.412368993e-05
+processing x recycle,2,2.556195263e-34
+alpha x reuse,2,0.001073724827
+alpha x yield_,2,3.699771864e-05
+alpha x recycle,2,2.190100827e-27
+reuse x yield_,2,5.672071183e-06
+reuse x recycle,2,2.142676815e-27
+yield_ x recycle,2,1.483528096e-29
+Order 3 and higher combined,3,0.06806310551
