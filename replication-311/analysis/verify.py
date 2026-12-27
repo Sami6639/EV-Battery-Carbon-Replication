@@ -129,5 +129,5 @@ assert np.array_equal(s.common_pass,(s.share_2019-(s.share_2019-s.share_2020).me
 assert r('rq1_capacity','additional').query('shift_pp==0').passes.tolist()==[20,4,0,5]
 assert r('rq3_timing','additional').iloc[0][['opposite','wait_to_buy','buy_to_wait']].tolist()==[3264,1892,0]
 assert (fac.net.abs()<=50).sum()==7081
-assert all(len(r('Table_'+str(i),'tables'))==n for i,n in enumerate([8,3,7,2,3],1))
+assert all(len(r('Table_'+str(i),'tables'))==n for i,n in enumerate([8,3,7,2,8],1))
 print('Verified workbook counts, quantiles, cell intervals, successor feasibility, additional comparisons and tables.')

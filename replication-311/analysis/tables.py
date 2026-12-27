@@ -27,4 +27,10 @@ save(3,['Curve','First-year survival','1 year','3 years','5 years'],a)
 q=table('continuous_storage')
 save(4,['Year','1 year','3 years','5 years','Until exit'],[[y]+[span(g.lo.min(),g.hi.max()) for _,g in q[q.y==y].groupby('d')] for y in [2025,2035]])
 z=table('dated_orders').query('y==2025 and processing==100 and N==1600 and eff==.9 and fade==0').set_index('window')
-save(5,['Window','0%','25%','50%','100%'],[[w]+[round(z.at[w,c]) for c in ['zero','quarter','half','full']] for w in ['all','now','next']])
+# Distinguish the main timelines from the efficiency check for 2025 intake.
+cols=['zero','quarter','half','full']
+rows=[[w,90]+[round(z.at[w,c]) for c in cols] for w in ['all','now','next']]
+u=pd.read_csv(root/'validation/results/intake_grid.csv')
+for _,v in u[u.efficiency < .9].iterrows():
+    rows.append(['now',round(v.efficiency*100)]+[round(v[c]) for c in cols])
+save(5,['Window','Efficiency (%)','0%','25%','50%','100%'],rows)

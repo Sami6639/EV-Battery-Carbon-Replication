@@ -27,3 +27,7 @@ Here ΔG₁ is the common-withdrawal contrast before reuse from equation (4) at 
 - [Diagnostics](results/withdrawal_diagnostics.csv) enumerate 101 constant multipliers from zero to one in steps of 0.01, lasting one through ten years, for each of the seven schedules. The proof covers all common nondecreasing profiles. These 7,070 checks test implementation. The final two columns use a separate out-of-class example, m(0) = 1 and m(a) = 0 thereafter. Protection beginning a year late can violate the bound. The example is excluded from the 108 settings.
 
 Run the normal rebuild to reproduce these tables. The input calculations and the comparison with the existing matched-distance model are in [audit.py](audit.py).
+
+## Conditional use at 400 km
+
+The proof also holds for a cell whose original pack passes for one further year and whose successors satisfy both schedules. Only the first-year energy term in ΔG₁ changes with the measured resistance. Exclude ineligible states before evaluating the minimum. In [the extension](../extensions.py), each qualifying state is paired with every schedule, production path and grid. The count is the number of comparisons, with repeated use of the same states. [Results](results/bounds_summary.csv) give the minima for each distance and year separately. A longer annual distance scales both terms involving travel while the imposed annual capacity loss stays fixed.

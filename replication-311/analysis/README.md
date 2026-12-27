@@ -1,13 +1,32 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
+## How the measurements enter the carbon comparison
+
+[extensions.py](extensions.py) runs in both rebuild modes. It recomputes eligibility from the first measured state at or below 90% per cell and uses each cell’s measured 10 ms resistance ratio. [Individual results](validation/results/measured_400km.csv) and the [summary](validation/results/bounds_summary.csv) accompany Figure 4D. The service check assumes one percentage point of loss per year, full compliance of the successor through the ten-year horizon and unchanged resistance. Annual travel varies independently of this rate. In all lower-bound calculations substitution adds 50 g CO₂e/km unless stated otherwise. No credit for reuse, differential recycling, compulsory purchase or successor losses enters the bound.
+
+| Route | Start | km/year | Minimum bound (kg CO₂e) | Positive | Above 50 kg |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 400 km | 2025 | 10,729 | 64.72 | 5,112/5,112 | 5,112 |
+| 400 km | 2025 | 19,312 | −64.90 | 1,704/5,112 | 0 |
+| 201 km | 2025 | 10,729 | 62.94 | 108/108 | 108 |
+| 201 km | 2035 | 10,729 | 42.26 | 108/108 | 54 |
+| 201 km | 2025 | 19,312 | −68.11 | 30/108 | 0 |
+| 201 km | 2035 | 19,312 | −91.11 | 0/108 | 0 |
+
+For 400 km, 142 of 185 histories qualify for a one-year delay. Each enters 36 scenarios per mileage (six withdrawal schedules, two production paths and three grids). Both annual distances use the same cells. For 201 km, three stipulated resistance ratios replace the 142 observed ratios. A negative bound leaves the actual ranking open. No scenario count estimates frequency in a fleet.
+
+- [Seasonal eligibility](validation/results/seasonal.csv) compares three charger weighting rules and common auxiliary loads of 0, 1 and 5 Wh/km on both policies. With no additional load the disagreement counts are nine, four and six among the same 20 cars. The test is retrospective.
+- [Storage efficiencies](validation/results/intake_2025.csv) retain 16 technical configurations at each of six efficiency levels (85% through 90%). They cover 0% or 5% annual output decline, 100 or 300 kg processing emissions and four lifetime outputs. The original 32 endpoint configurations are a subset. At 50% displacement, the numbers favouring immediate replacement by over 50 kg are 0, 0, 0, 1, 3 and 6 in ascending efficiency order. [Table 5 inputs](validation/results/intake_grid.csv) vary efficiency at 2025-only intake. Only the credited production share varies with displacement.
+- The 25% intervention example replaces the scheduled purchase by an immediate one in one quarter of scenarios. For a planned one-year delay this leaves 75% of the no-intervention difference. It models no mid-year breakdowns.
+
 ## Recalculation with 311 charging measurements
 
 This archive supersedes the charging conversion in the [earlier release](https://github.com/Sami6639/EV-Battery-Carbon-Replication/tree/246f6d3d114725820b3234b47c0aa21b0d1b354b/replication-field). The archived 353 rows included 42 repetitions of source measurements after a many-to-many join. Only the 311 positive efficiency entries are used to estimate the revised input. 
 
 Read [the input audit](charger/README.md) for the source, filter, duplicate trace and sensitivity definitions. The revised median is 88.399285%. Battery-side reference consumption is 148.34733 Wh/km. The underlying grid input is held fixed. The old median is retained for diagnosis only.
 
-- [Before/after inventory](checks/previous_comparison.csv) covers all 40 earlier result files, the 5 supplementary result files and the 5 formatted table exports. The counts reflect the precision of the saved values. Column changes can include scenario inputs. Hashes for the earlier table exports are from the same formatter applied to the earlier results.
-- [Main tables](tables/) give all five numeric tables. [Figures](figures/) includes vector PDF and 600 dpi PNG versions. Table 2 changes at all distances. In Table 4 the 2025 three-year lower bound rounds to 553 kg. Tables 1, 3 and 5 are unchanged at reporting precision.
+- [Historical before/after inventory](checks/previous_comparison.csv) covers all 40 earlier result files, the 5 supplementary result files and the 5 formatted table exports. The counts reflect the precision of the saved values. Column changes can include scenario inputs. Hashes for the earlier table exports are from the same formatter applied to the earlier results.
+- [Main tables](tables/) give all five numeric tables. [Figures](figures/) includes vector PDF and 600 dpi PNG versions. Table 2 changes at all distances. In Table 4 the 2025 three-year lower bound rounds to 553 kg. Tables 1 and 3 and the three original rows of Table 5 are unchanged at reporting precision.
 - [Additional comparisons](additional/) cover common versus individual capacity loss, next-season errors, 2,000 session draws, the duration of exit-risk effects, delivery timing, eligibility by anonymous profile, charger input sensitivity and ten-year successor feasibility.
 - The 400 km test for a new pack after ten years gives 399.21 km at 1.5 percentage points lost per year. Immediate replacement fails that constraint. The corresponding savings are missing by design. In contrast, the seasonal test asks whether the installed pack can cover one further year. It takes successor feasibility as given. A 1.5-point loss in that test applies only to the installed pack over the extra year.
 - All 32,768 combinations were rerun. The signs and the classes defined by the illustrative ±50 kg band stayed unchanged. The direct yearly ledger in additional.py independently reproduces the recurring result before testing alternative dates.
@@ -24,7 +43,7 @@ The [script](validation/audit.py) reads the same 311 charging measurements and c
 
 6. [Withdrawal bound and proof](validation/withdrawal.md). The [126 settings](validation/results/withdrawal_bounds.csv), [schedule summary](validation/results/withdrawal_summary.csv) and [risk profile diagnostics](validation/results/withdrawal_diagnostics.csv) isolate the one-year comparison before reuse. At an extra 50 g CO₂e/km and with a common protective effect that cannot strengthen with pack age, the minimum saving across 108 early-exit settings is 62.94 kg. The 18 planned-service cases are reported separately. The calculation does not measure a causal effect.
 
-The [current run](checks/quick_comparison.csv) used the supplied matched cell, simulator and field inputs. All 82 files matched exactly with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, PyArrow 25.0.1 and Matplotlib 3.10.8. All five PNGs matched byte for byte. The five vector PDFs matched byte for byte as well as in text and rendered pixels. [Figure checks](checks/quick_figures.csv) record both comparisons. The earlier full source log is retained for provenance. Re-running the current full mode would compare 91 files, including sixteen checks added since the archived full run. The original simulation and source extraction were not repeated for this update.
+The [current run](checks/quick_comparison.csv) used the supplied matched cell, simulator and field inputs. All 87 files matched exactly with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, PyArrow 25.0.1 and Matplotlib 3.10.8. All five PNGs matched byte for byte. The five vector PDFs matched byte for byte as well as in text and rendered pixels. [Figure checks](checks/quick_figures.csv) record both comparisons. The earlier full source log is retained for provenance. Re-running the current full mode would compare 96 files, including twenty-one checks added since the archived full run. The original simulation and source extraction were not repeated for this update.
 
 ## Common limits and additional checks
 
@@ -39,13 +58,13 @@ The [current run](checks/quick_comparison.csv) used the supplied matched cell, s
 
 ## Independent checks on the reported contrasts
 
-[Validation code](validation/audit.py) and [twenty-two tables](validation/results/) accompany the rebuild. Among 152 initially eligible cell histories the use of mean retention changes 110 delay limits. For the seasonal comparison, four vehicles qualified under the mean loss and five under individual changes, with no shared vehicle. The second check is retrospective. Policy effects on withdrawal and actual displacement of storage purchases are unobserved. Use the results as conditional contrasts.
+[Validation code](validation/audit.py) and [twenty-seven tables](validation/results/) accompany the rebuild. Among 152 initially eligible cell histories the use of mean retention changes 110 delay limits. For the seasonal comparison, four vehicles qualified under the mean loss and five under individual changes, with no shared vehicle. The second check is retrospective. Policy effects on withdrawal and actual displacement of storage purchases are unobserved. Use the results as conditional contrasts.
 
-Both modes run the validation code. The full run compares 91 files, including new extractions and the twenty-two audit tables. The quick run compares 82. The 26 raw input files for the two extraction stages are separate from the three included DTU workbooks. Survey, manufacturing and grid inputs are supplied in processed form. The optional historical audit is separate from these runs.
+Both modes run the validation code. The full run compares 96 files, including new extractions and the twenty-seven audit tables. The quick run compares 87. The 26 raw input files for the two extraction stages are separate from the three included DTU workbooks. Survey, manufacturing and grid inputs are supplied in processed form. The optional historical audit is separate from these runs.
 
 ## Reproduce from the supplied data
 
-Run in a fresh directory with Python 3.12.16. The quick route uses the supplied input tables, writes a separate build folder, runs every policy and field comparison, draws five figures and checks 40 core results, 8 additional results, 22 audit outputs and 5 numeric tables against the included files.
+Run in a fresh directory with Python 3.12.16. The quick route uses the supplied input tables, writes a separate build folder, runs every policy and field comparison, draws five figures and checks 40 core results, 8 additional results, 27 audit outputs and 5 numeric tables against the included files.
 
     python -m pip install -r requirements.txt
     python rebuild.py --mode quick --out quick-check
@@ -93,6 +112,6 @@ A positive carbon contrast means that waiting saves emissions. A negative contra
 - Table 5 uses dated_orders, filtered to y=2025, fade=0, eff=0.9, processing=100, N=1600. Windows all, now and next allow intake at every removal, only the inspection date or only the following year. No inventory is carried. Year zero is the removal year. Displacement changes the credited production share without changing the required output. A system competes with conventional provision and may receive no credit. In the now case, the threshold is (base difference + processing burden + incremental electricity burden) / gross credit at full displacement. Thresholds outside the unit interval and windows without this analytical solution are left blank. Each schedule permits a zero-credit alternative.
 - service_ledger independently enumerates annual flows for 2 risk multipliers × 3 windows × 2 displacement levels × 2 policies × 16 years. The premium is 100 g CO₂e/km. With the common withdrawal schedule it cancels. All runs use the Table 5 baseline otherwise. Sum car_km and substitute_km to obtain annual mobility. Sum recovered_kWh and reference_kWh to obtain the fixed annual storage obligation. The recovered amount is weighted by release probability. The reference balance covers all other output, including years without orders for recovered packs. net_kg is incremental to the common baseline. Within each specified comparison, subtract delay 1 from delay 0. Separate calculations verify these totals for all 12 comparisons.
 - Figure 5 uses factor_effects and factorial. Each input has two specified levels and every combination has equal design weight. The 15 factors and levels are given in reproduce.py. A change of sign in an input pair is counted only when the paired results have opposite signs. First-order and total shares are calculated by matched contrasts on the complete product. Results do not imply probabilities over vehicles.
-- Figure 1 illustrates a stipulated timeline. All figures have vector PDF and 600 dpi PNG copies. The main and supplementary tables comprise 40 generated CSVs, 28 in results and 12 in field_checks/results. The tests are in verify.py, field.py, reproduce.py and rebuild.py.
+- Figure 1 illustrates a stipulated timeline. All figures have vector PDF and 600 dpi PNG copies. The core results comprise 40 generated CSVs, 28 in results and 12 in field_checks/results. The tests are in verify.py, field.py, reproduce.py and rebuild.py.
 
 Each recovered pack can deliver six years of output at 100 cycles per year of usable capacity. The fade stress reduces this by 5% per year after the first. A fixed annual procurement pool covers two possible concurrent streams of 0.8 times nominal capacity each. Conventional supply balances unused capacity at each date. A 2035 decision followed by 10 years of vehicle service and six deliveries per release uses grid intensities through 2050 inclusive. A separate differential recycling charge per removal is used in the factorial. Full technical equivalence of pack safety, power and reliability is outside the energy screen.

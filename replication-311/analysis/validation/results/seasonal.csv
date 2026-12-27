@@ -1,0 +1,10 @@
+weighting,common_aux_Wh_km,threshold,mean_rule,individual_rule,shared,changed
+source_cells,0,0.8534484342408645,4,5,0,9
+source_cells,1,0.8591896354857493,0,4,0,4
+source_cells,5,0.8821544404652883,0,0,0,0
+unit_median_of_medians,0,0.8618594405090709,0,4,0,4
+unit_median_of_medians,1,0.8676006417539558,0,3,0,3
+unit_median_of_medians,5,0.8905654467334949,0,0,0,0
+current_median_of_medians,0,0.8544175403666645,1,5,0,6
+current_median_of_medians,1,0.8601587416115493,0,4,0,4
+current_median_of_medians,5,0.8831235465910884,0,0,0,0
