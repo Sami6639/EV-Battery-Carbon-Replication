@@ -1,5 +1,16 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
+## Decisions at the boundary of service
+
+[robustness.py](robustness.py) produces the six files below in every rebuild. Each result is conditional on the study design. A positive difference in kg CO₂e per initial vehicle favours one year of waiting. The 50 g/km substitute premium and the ±50 kg decision tolerance have different units and roles.
+
+1. [Eligibility at 400 km](validation/results/gate_400.csv). The common 201 km comparisons use fixed delays of one, three and five years. The separate 400 km search in reproduce.py checks each whole year through five. The one-year gate here tests the installed pack for one year and each successor through year ten. At one percentage point lost annually, measured resistance permits 142 of 185 histories to wait, compared with 143 at fresh resistance. Adding 5 Wh/km to both policies gives 77 measured passes. At 1.5 points, 138 installed packs pass the first year, but a successor installed immediately reaches only 399.21 km after ten years. No saving is assigned to that infeasible comparison.
+2. [Carbon bounds at 400 km](validation/results/scope_400.csv). Fix the same 142 histories in both resistance calculations. Each annual distance has 5,112 combinations under six early-exit schedules, plus 852 under planned service. With planned retention, first-year survival is one and the substitute gap vanishes. At 10,729 km/year, the measured minimum falls from 64.72 kg across the first six schedules to 42.03 kg across all seven. Fresh resistance gives 65.74 kg for the six. The script checks every early-exit value against measured_400km.csv. Premium cutoffs are the smallest break-even values across positive substitute distances. A blank denotes no finite cutoff or a planned case already failing the target.
+3. [Matched 88% and 89% efficiencies](validation/results/efficiency_pairs.csv). For 2025-only intake at 50% displacement, the two rates are matched by annual fade, conversion emissions and reference output. Two of 16 comparisons change sign. Only the constant-output case at 100 kg conversion and 1,600 kWh/kWh crosses both sides of the tolerance band.
+4. [Year-ten comparisons](validation/results/horizon_pairs.csv). The one-based factorial_row identifies the data row in results/factorial.csv. The baseline releases remaining packs at year ten. The alternative continues each policy's risk through the final year. Any vehicle still active after that year releases no pack and receives no recovery or recycling entry. There is no salvage value for remaining capacity. The same ten years of mobility and sixteen years of storage are supplied, with reference storage meeting each deficit. A second computation removes the net release credits of survivors from the original contrasts and checks all 32,768 differences to within 0.000001 kg.
+5. [Transitions](validation/results/horizon_transitions.csv). Only observed transitions are listed. Under the alternative, 18,820 pairs favour waiting, 5,202 favour immediate purchase and 8,746 are within ±50 kg. All 687 sign changes remain inside that band in both calculations. A further 2,085 wait decisions enter it, and 420 previously unresolved decisions favour immediate purchase. These counts describe a factorial design, not vehicle frequencies.
+6. [Table 5 timing examples](validation/results/horizon_examples.csv). At half displacement and 90% efficiency the recurring-intake saving falls from 198.39 to 192.80 kg. Single-year intake in 2025 or 2026 is unchanged because the intake deadline precedes the final release.
+
 ## Equations in the manuscript
 
 The [seven equations](equations.pdf) use this order throughout the analysis. The [source file](equations.tex) compiles with pdfLaTeX and amsmath.
@@ -59,7 +70,7 @@ The [script](validation/audit.py) reads the same 311 charging measurements and c
 
 6. [Withdrawal bound and proof](validation/withdrawal.md). The [126 settings](validation/results/withdrawal_bounds.csv), [schedule summary](validation/results/withdrawal_summary.csv) and [risk profile diagnostics](validation/results/withdrawal_diagnostics.csv) isolate the one-year comparison before reuse. At an extra 50 g CO₂e/km and with a common protective effect that cannot strengthen with pack age, the minimum saving across 108 early-exit settings is 62.94 kg. The 18 planned-service cases are reported separately. The calculation does not measure a causal effect.
 
-The [current run](checks/quick_comparison.csv) used the supplied matched cell, simulator and field inputs. All 87 files matched exactly with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, PyArrow 25.0.1 and Matplotlib 3.10.8. All five PNGs matched byte for byte. The five vector PDFs matched byte for byte as well as in text and rendered pixels. [Figure checks](checks/quick_figures.csv) record both comparisons. The earlier full source log is retained for provenance. Re-running the current full mode would compare 96 files, including twenty-one checks added since the archived full run. The original simulation and source extraction were not repeated for this update.
+The [current run](checks/quick_comparison.csv) used the supplied matched cell, simulator and field inputs. All 93 files matched exactly with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, PyArrow 25.0.1 and Matplotlib 3.10.8. All five PNGs matched byte for byte. The five vector PDFs matched byte for byte as well as in text and rendered pixels. [Figure checks](checks/quick_figures.csv) record both comparisons. The earlier full source log is retained for provenance. Re-running the current full mode would compare 102 files, including twenty-seven checks added since the archived full run. The original simulation and source extraction were not repeated for this update.
 
 ## Common limits and additional checks
 
@@ -74,13 +85,13 @@ The [current run](checks/quick_comparison.csv) used the supplied matched cell, s
 
 ## Independent checks on the reported contrasts
 
-[Validation code](validation/audit.py) and [twenty-seven tables](validation/results/) accompany the rebuild. Among 152 initially eligible cell histories the use of mean retention changes 110 delay limits. For the seasonal comparison, four vehicles qualified under the mean loss and five under individual changes, with no shared vehicle. The second check is retrospective. Policy effects on withdrawal and actual displacement of storage purchases are unobserved. Use the results as conditional contrasts.
+[Validation code](validation/audit.py) and [thirty-three tables](validation/results/) accompany the rebuild. Among 152 initially eligible cell histories the use of mean retention changes 110 delay limits. For the seasonal comparison, four vehicles qualified under the mean loss and five under individual changes, with no shared vehicle. The second check is retrospective. Policy effects on withdrawal and actual displacement of storage purchases are unobserved. Use the results as conditional contrasts.
 
-Both modes run the validation code. The full run compares 96 files, including new extractions and the twenty-seven audit tables. The quick run compares 87. The 26 raw input files for the two extraction stages are separate from the three included DTU workbooks. Survey, manufacturing and grid inputs are supplied in processed form. The optional historical audit is separate from these runs.
+Both modes run the validation code. The full run compares 102 files, including new extractions and the thirty-three audit tables. The quick run compares 93. The 26 raw input files for the two extraction stages are separate from the three included DTU workbooks. Survey, manufacturing and grid inputs are supplied in processed form. The optional historical audit is separate from these runs.
 
 ## Reproduce from the supplied data
 
-Run in a fresh directory with Python 3.12.16. The quick route uses the supplied input tables, writes a separate build folder, runs every policy and field comparison, draws five figures and checks 40 core results, 8 additional results, 27 audit outputs and 5 numeric tables against the included files.
+Run in a fresh directory with Python 3.12.16. The quick route uses the supplied input tables, writes a separate build folder, runs every policy and field comparison, draws five figures and checks 40 core results, 8 additional results, 33 audit outputs and 5 numeric tables against the included files.
 
     python -m pip install -r requirements.txt
     python rebuild.py --mode quick --out quick-check
