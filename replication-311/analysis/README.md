@@ -1,5 +1,21 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
+## Equations in the manuscript
+
+The [seven equations](equations.pdf) use this order throughout the analysis. The [source file](equations.tex) compiles with pdfLaTeX and amsmath.
+
+| Number | Quantity |
+| --- | --- |
+| (1) | Ohmic loss from pulse resistance and the resulting range |
+| (2) | Seasonal charge fraction |
+| (3) | Emissions saved by deferral under a common withdrawal schedule |
+| (4) | Policy emissions when withdrawal can depend on replacement |
+| (5) | Net stationary storage credit |
+| (6) | Maximum additional substitute distance and the bound on the one-year saving |
+| (7) | Minimum lower bound across eligible scenarios |
+
+Section 3.3 averages the common one-year saving across all 20 vehicles, including zero savings for ineligible vehicles. The [vehicle calculation](field_checks/README.md#mean-saving-across-the-20-vehicles) retains the same denominator under both rules.
+
 ## How the measurements enter the carbon comparison
 
 [extensions.py](extensions.py) runs in both rebuild modes. It recomputes eligibility from the first measured state at or below 90% per cell and uses each cell’s measured 10 ms resistance ratio. [Individual results](validation/results/measured_400km.csv) and the [summary](validation/results/bounds_summary.csv) accompany Figure 4D. The service check assumes one percentage point of loss per year, full compliance of the successor through the ten-year horizon and unchanged resistance. Annual travel varies independently of this rate. In all lower-bound calculations substitution adds 50 g CO₂e/km unless stated otherwise. No credit for reuse, differential recycling, compulsory purchase or successor losses enters the bound.
@@ -47,10 +63,10 @@ The [current run](checks/quick_comparison.csv) used the supplied matched cell, s
 
 ## Common limits and additional checks
 
-[Equations (1)–(9)](equations.tex) define the notation. [Joint checks](joint.py) produce eight files in [validation/results](validation/results/). The file names below have a .csv suffix.
+[Equations (1)–(7)](equations.tex) define the notation. [Joint checks](joint.py) produce eight files in [validation/results](validation/results/). The file names below have a .csv suffix.
 
 - season_windows traces 16,100,728 readings to 86,625 candidate sessions and 2,938,319 readings in 4,009 eligible sessions. Retrospective eligibility uses 2019 and 2020, a resistance ratio of 1.5 and 145 Ah. The 2021 check predicts the proxy only. For session temperature the average is taken over the midpoints of the reported highest and lowest temperatures.
-- joint_frontiers gives the 0 and +50 kg boundaries in Figure 4C. For each annual distance L the limit at margin m is the minimum over 108 settings of 1000 times (common one-year saving at L minus m) divided by maximum extra kilometres. At 10,729.496448 km the respective limits are 70.9732 and 55.3310 g CO₂e/km. Equation (9) is the minimum of the study-specific bounds under the conditions in [the proof](validation/withdrawal.md). lagged_protection deliberately breaks the timing restriction.
+- joint_frontiers gives the 0 and +50 kg boundaries in Figure 4C. For each annual distance L the limit at margin m is the minimum over 108 settings of 1000 times (common one-year saving at L minus m) divided by maximum extra kilometres. At 10,729.496448 km the respective limits are 70.9732 and 55.3310 g CO₂e/km. Equation (7) is the minimum of the study-specific bounds under the conditions in [the proof](validation/withdrawal.md). lagged_protection deliberately breaks the timing restriction.
 - energy_exit and energy_exit_summary cross six early-exit schedules, two production paths and three grids at 50 g/km. A fixed total increment replaces the three pulse settings, leaving 36 distinct comparisons per increment. The wider losses multiply the battery-side baseline by 11.5% or 16.2% and 20/30. No successor loss is added in this test. Thresholds are evaluated before rounding.
 - variance_components uses orthogonal contrasts over the entire equally weighted design. The last row aggregates orders three and above. The distance by loss term is included in the 27.81% interaction share.
 - service_audit reconstructs both policies by conditioning on each possible exit date. Travel is checked annually over ten years, storage over sixteen, including the nonnegative balancing supply. The calculation checks energy and distance only. paired_intake repeats these checks for 16,384 pairs at 50% displacement under each of three calendars. Counts are conditional design comparisons.
@@ -87,7 +103,7 @@ For an offline run with local copies omit --download. Use --mode lab with a sepa
 
 ## Field checks and decision timing
 
-[Methods, source credits and file definitions](field_checks/README.md) describe Figure 3, the charge proxy in equation (3), the profile average in equation (5) and the single-year licensed-stock sensitivity in equation (4). Source equations (1) to (8) appear in [equations.tex](equations.tex). See [the additional manifest](field_checks/sources.json) for the charging and licensing inputs. The four pack tests come from a separate publication. Checks on field records do not identify actual failed trips, fleet probabilities or a causal extension of vehicle use.
+[Methods, source credits and file definitions](field_checks/README.md) describe Figure 3, the charge proxy in equation (2), the vehicle average in Section 3.3 and the single-year licensed-stock sensitivity in equation (3). The [LaTeX source](equations.tex) and [typeset equations](equations.pdf) use the same numbering as the manuscript. See [the additional manifest](field_checks/sources.json) for the charging and licensing inputs. The four pack tests come from a separate publication. Checks on field records do not identify actual failed trips, fleet probabilities or a causal extension of vehicle use.
 
 ## Field panel and service threshold
 

@@ -2,7 +2,7 @@
 
 ## Question and scope
 
-Equation (8) bounds the effect of an unknown response on an emissions comparison. It does not estimate how a purchase changes withdrawal in any fleet. The alternatives are immediate replacement and one year of deferral, with a purchase at year one only if the vehicle remains active. Both deliver the same ten years of travel (age eight at inspection). Each active car covers L = 10,729.496448 km per year. A substitute supplies any shortfall at an extra b kg CO₂e/km. The 201 km assignment is feasible under both alternatives. Only the original pack incurs incremental demand during the first year. There is no compulsory early intervention, reuse, differential recycling or age-dependent successor penalty. Year-end withdrawal precedes the next purchase. Travel is governed by start-of-year survival.
+Equation (6) bounds the effect of an unknown response on an emissions comparison. It does not estimate how a purchase changes withdrawal in any fleet. The alternatives are immediate replacement and one year of deferral, with a purchase at year one only if the vehicle remains active. Both deliver the same ten years of travel (age eight at inspection). Each active car covers L = 10,729.496448 km per year. A substitute supplies any shortfall at an extra b kg CO₂e/km. The 201 km assignment is feasible under both alternatives. Only the original pack incurs incremental demand during the first year. There is no compulsory early intervention, reuse, differential recycling or age-dependent successor penalty. Year-end withdrawal precedes the next purchase. Travel is governed by start-of-year survival.
 
 ## Proof
 
@@ -17,7 +17,7 @@ The gap can be negative. Induction bounds its positive part in each of the T −
 
     G₀ − G₁ = ΔG₁ − bX ≥ ΔG₁ − bX_max.
 
-Here ΔG₁ is the common-withdrawal contrast before reuse from equation (4) at one year. The delayed purchase probability remains S₁ and neither policy changes the first year's travel. The upper bound on distance is per initial vehicle in expectation. It is not the remaining travel of a single vehicle.
+Here ΔG₁ is the common-withdrawal contrast before reuse from equation (3) at one year. The delayed purchase probability remains S₁ and neither policy changes the first year's travel. The upper bound on distance is per initial vehicle in expectation. It is not the remaining travel of a single vehicle.
 
 ## Numerical checks
 

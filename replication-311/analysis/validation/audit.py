@@ -207,7 +207,7 @@ require(len(loss)==len(set(tuple(r[:3]) for r in loss))==12,'Two loss levels, tw
 write('loss_comparison',['multiple','production','grid','increment_Wh_per_km','delay_net_kg','class_50kg'],sorted(loss))
 print('Verified Table 5 conversion threshold, local route overlap, retention anchors, event resolution and paired internal losses.')
 
-# Equation (8). Derive everything from the annual schedules and energy inputs.
+# Equation (6). Derive everything from the annual schedules and energy inputs.
 # The previous 11 outputs and the original model are left intact.
 from itertools import product
 curves = ['width35','width45','width55','GB_15','GB_18','GB_21','planned']

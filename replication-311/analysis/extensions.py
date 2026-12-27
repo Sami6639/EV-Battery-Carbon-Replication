@@ -39,7 +39,7 @@ paths = ['SPS', 'SDS']
 grids = ['HighRECost','LowRECost','MidCase']
 
 def bound(y, km, curve, path, grid, extra):
-    # Equations (4) and (8). Both policies have the same yearly mobility.
+    # Equations (3) and (6). Both policies have the same yearly mobility.
     # Extra is in kWh/km on the battery side. Substitution adds 50 g/km.
     s1 = S[curve]
     production = K*(factors[y]['NMC811_'+path]-s1*factors[y+1]['NMC811_'+path])
@@ -77,7 +77,7 @@ for km,year in product(L,[2025,2035]):
 assert [r['positive'] for r in summary_rows[2:]]==[108,108,30,0]
 save('bounds_summary',summary_rows)
 
-# Equation (7). A single inspection-year order with 50% displacement.
+# Equation (5). A single inspection-year order with 50% displacement.
 base = bound(2025,L[0],'width45','SPS','MidCase',ell*.5)+.05*9*L[0]*(1-S['width45'])
 orders = []
 for eff in [.85,.86,.87,.88,.89,.90]:
