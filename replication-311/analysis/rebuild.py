@@ -61,7 +61,7 @@ def main():
     subprocess.run([sys.executable,str(dest/'prepare/benchmarks.py')],check=True)
     for file in new:
         if digest(inputs/file)!=digest(ROOT/'inputs'/file):raise ValueError('Input mismatch: '+file)
-    for name in ('reproduce','field','additional','sensitivity','joint','extensions','robustness','decision_checks','policy_checks','boundary_checks','verify_findings','verify_discussion','verify_decisions','tables','figures','verify'):
+    for name in ('reproduce','field','additional','sensitivity','joint','extensions','robustness','decision_checks','policy_checks','boundary_checks','verify_findings','verify_discussion','verify_decisions','usable_energy','tables','figures','verify'):
         if name=='additional':
             fd=dest/'field_checks'
             shutil.copytree(ROOT/'field_checks',fd,ignore=shutil.ignore_patterns('results','__pycache__'))
@@ -89,7 +89,7 @@ def main():
     assert extra=={p.name for p in (fd/'results').glob('*.csv')} and len(extra)==12
     paths+=['field_checks/results/'+x for x in sorted(extra)]
     if opt.mode=='all':paths+=['field_checks/inputs/'+x for x in ['registrations.csv','session_flow.csv','sessions.csv']]
-    for folder,count in [('additional',8),('tables',7),('inference',24)]:
+    for folder,count in [('additional',8),('tables',7),('inference',25)]:
         produced={x.name for x in (dest/folder).glob('*.csv')}
         assert len(produced)==count and produced=={x.name for x in (ROOT/folder).glob('*.csv')}
         paths+=[folder+'/'+name for name in sorted(produced)]
@@ -107,5 +107,5 @@ def main():
         for p in paths:
             r=digest(ROOT/p);v=digest(dest/p);w.writerow([p,r,v,v==r])
             if r!=v:raise ValueError('Byte difference: '+p)
-    print('PASS',opt.mode,len(paths),'files identical, 40 core results, 8 additional results, 49 validation and 24 inference files, 5 tables (7 panels) and 5 figures produced.')
+    print('PASS',opt.mode,len(paths),'files identical, 40 core results, 8 additional results, 49 validation and 25 inference files, 5 tables (7 panels) and 5 figures produced.')
 if __name__=='__main__':main()

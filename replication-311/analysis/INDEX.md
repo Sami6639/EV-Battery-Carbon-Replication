@@ -1,6 +1,14 @@
 # Results and sources
 
-Each link refers to this version. The directory names below are relative to the analysis root. Equal weights define a scenario design. These frequencies do not estimate fleet shares. In the tables, positive kilograms of carbon dioxide equivalent favour a delay.
+The directory names below are relative to the analysis root. Equal weights define a scenario design. These frequencies do not estimate fleet shares. In the tables, positive kilograms of carbon dioxide equivalent favour a delay.
+
+## Results used in the article and supporting information
+
+- [Feasibility by usable share of nominal energy](inference/usable_energy.csv) and [calculation](usable_energy.py). The same 185 histories are used throughout. The sample of histories eligible for both dates changes as the energy window changes.
+- [Incumbent and successor eligibility](validation/results/gate_400.csv), [matched carbon bounds](validation/results/scope_400.csv), [ten-year route boundary](validation/results/route_boundary.csv) and [common and incumbent-only energy losses](validation/results/joint_duty.csv).
+- [Charging measurement reconciliation](validation/results/charging_impact.csv), [three demand references and pulse multipliers](results/energy_screen.csv), [pulse durations](results/pulse_checks.csv) and [operating penalties](validation/results/loss_comparison.csv).
+- [Compulsory purchase at inspection](validation/results/forced_at_inspection.csv), [durations of protection](results/duration.csv) and [delayed onset](validation/results/withdrawal_diagnostics.csv).
+- [Alternative automotive credit](results/matched_storage.csv), [stationary conversion balance](validation/results/conversion_balance.csv) and [reference round-trip efficiency](validation/results/reference_summary.csv).
 
 ## S1. Equal travel and withdrawal
 
@@ -8,7 +16,7 @@ The [derivation](BOUNDS.md) extends equations (3), (6) and (7). [Risk profiles](
 
 ## S2. Energy margins and field comparisons
 
-[Cell histories](inputs/pairs.csv), [charging audit](checks/charging_measurements.csv), [route thresholds](results/route_summary.csv), [Table 2A](tables/Table_2.csv), [Table 2B](tables/Table_2B.csv), [alternative charging weights](validation/results/route_charging.csv), [route overlap](validation/results/route_overlap.csv), [field checks](field_checks/README.md), [season estimates](field_checks/results/vehicle_profiles.csv) and [membership](additional/profile_membership.csv). Table 2A counts repeated observations. Panel B compares the selected histories seen at all three inspection cutoffs. Tests in verify_findings.py include the earlier method checks.
+[Cell histories](inputs/pairs.csv), [charging audit](checks/charging_measurements.csv), [route thresholds](results/route_summary.csv), [Table 2A](tables/Table_2.csv), [Table 2B](tables/Table_2B.csv), [alternative charging weights](validation/results/route_charging.csv), [route overlap](validation/results/route_overlap.csv), [field checks](field_checks/README.md), [season estimates](field_checks/results/vehicle_profiles.csv) and [membership](additional/profile_membership.csv). Table 2A counts repeated observations. Panel B compares the selected histories seen at all three inspection cutoffs. Tests in verify_findings.py include the checks on measurement and selection.
 
 ## S3. Sensitivity to energy and service assumptions
 
@@ -49,6 +57,6 @@ The [derivation](BOUNDS.md) extends equations (3), (6) and (7). [Risk profiles](
 
 - [Luh and Blank](https://doi.org/10.1038/s41597-024-03831-x). [Preparation manifest](prepare/sources.json) gives dates, filenames and digests. Recoveries between observation dates are not observed.
 - [BatICM](https://github.com/BatICM/battery-charging-data-of-on-road-electric-vehicles/commit/36fef4bd99f626561e2d138a40ccff3d1f3ddfc2). The 2023 dataset and README clarification dated 31 March 2025 serve different purposes. Lu's independent vehicle panel is documented in the source manifest.
-- [TUM](https://doi.org/10.14459/2022mp1656314), 21 April 2022, measurement record for the ID.3. The driving-cycle DOI ending in 6313 is distinct. [DTU Data v1](https://doi.org/10.11583/DTU.25425262.v1), Kristian Sevdari, 18 March 2024. The three workbooks and the source paper are documented in [the charging folder](charger/).
-- [Meng v2](https://doi.org/10.6084/m9.figshare.23454449.v2) supplies manufacturing values for interpolation. [Cambium 2024](https://scenarioviewer.nlr.gov/), Annual GEA file 69141, retrieved 20 August 2026, project 5c7bef16-7e38-4094-92ce-8b03dfa93380. The analysis combines aer_load_co2e with enduse_load for 18 regions from Cambium24_allScenarios_annual_gea.csv. [Original transformation](https://github.com/Sami6639/EV-Battery-Carbon-Replication/blob/6bc81f0879cf8c12908c67111cfbd0d86716e5af/src/lifecycle_inputs/p14_pipeline.py).
+- [TUM](https://doi.org/10.14459/2022mp1656314), 21 April 2022, measurement record for the ID.3. The driving-cycle DOI ending in 6313 is distinct. [DTU Data](https://doi.org/10.11583/DTU.25425262.v1), Kristian Sevdari, 18 March 2024. The three workbooks and the source paper are documented in [the charging folder](charger/).
+- [Meng, production data](https://doi.org/10.6084/m9.figshare.23454449.v2) supplies manufacturing values for interpolation. [Cambium 2024](https://scenarioviewer.nlr.gov/), Annual GEA file 69141, retrieved 20 August 2026, project 5c7bef16-7e38-4094-92ce-8b03dfa93380. The analysis combines aer_load_co2e with enduse_load for 18 regions from Cambium24_allScenarios_annual_gea.csv. [Original transformation](https://github.com/Sami6639/EV-Battery-Carbon-Replication/blob/6bc81f0879cf8c12908c67111cfbd0d86716e5af/src/lifecycle_inputs/p14_pipeline.py).
 - [Greene and Leard, Table 1](https://doi.org/10.1016/j.tra.2024.103982) gives 16.1 years for passenger cars in 2020 and the pooled annual trend of 0.67%. The assumed 2025 median compounds the latter for five years. Three logistic scales are scenario choices. Planned retention has no withdrawal before the travel obligation ends.

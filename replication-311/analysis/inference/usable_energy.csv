@@ -1,0 +1,4 @@
+usable_fraction,route_km,annual_loss_pp,histories,pass_at_inspection,incumbent_year_one,now_year_ten_km,delayed_successor_year_ten_km,delay_feasible,both_feasible,checks,shortfalls,affected_cells
+0.85,400,1,185,0,0,399.2053997,403.6410153,0,0,3142,1591,186
+0.9,400,1,185,152,142,422.6880703,427.3846044,142,142,3142,1121,166
+0.95,400,1,185,169,166,446.1707409,451.1281936,166,166,3142,728,150

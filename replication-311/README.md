@@ -1,40 +1,44 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
-[Download the complete package](EV_Battery_Replication.zip) · [Instructions and data sources](analysis/) · [Rebuild comparison](analysis/checks/quick_comparison.csv) · [Plots](analysis/figures/) · [Tables](analysis/tables/) · [LaTeX source](analysis/equations.tex) · [Seven numbered equations](analysis/equations.pdf)
+[Download the analysis package](EV_Battery_Replication.zip) · [Results and sources](analysis/INDEX.md) · [Reproduction guide](analysis/README.md) · [Tables](analysis/tables/) · [Figures](analysis/figures/) · [Equations](analysis/equations.tex)
 
-This analysis uses 311 charging measurements, 3,142 matched checks on 228 cells and two separate vehicle panels. The policy model compares equal travel and, where relevant, equal storage output. The data do not identify how replacement changes vehicle retirement.
+When does replacing a battery that still meets a vehicle’s travel needs reduce emissions? The analysis compares immediate purchase with a delay at the same level of mobility. The storage comparison also holds the buyer’s energy requirement fixed.
 
-## Decision bounds and storage timing
+## Route requirements and usable energy
 
-At 400 km, 142 of the 185 cell histories reaching the inspection threshold could wait one year under a one percentage point annual decline. The 5,112 early-exit comparisons use these same histories repeatedly. At 19,312 km/year and 50 g CO₂e per substitute kilometre, a 50% cap on the proportional reduction in withdrawal risk leaves at least 88.04 kg CO₂e saved by waiting. Including planned retention lowers this to 41.21 kg. The model does not estimate the causal effect of replacement on withdrawal.
+The laboratory record contains 3,142 paired checks on 228 cells. A separate set of 311 charging measurements converts wall consumption into battery demand. Laboratory intervals locate the first observed energy shortfall. Annual declines on the road are assumptions.
 
-For a 2026 storage order and half displacement at 201 km, a one-year preparation period shifts 3,364 of 16,384 pairs from a saving above 50 kg for waiting to a saving above 50 kg for immediate purchase. Free inventory reduces this count to 1,904. Changing the delivery year is a separate test.
+At 400 km, 185 cell histories reached the inspection threshold. Assuming a decline of one percentage point per year, the number supporting both dates over ten years depends on the share of nominal energy available to the vehicle.
 
-[Result index](analysis/INDEX.md) · [Derivation and assumptions](analysis/BOUNDS.md) · [Scenario checks](analysis/inference/) · [Seven equation rows](analysis/rows.tex)
+| Usable share | Pass at inspection | Both dates feasible |
+|---|---:|---:|
+| 85% | 0 | 0 |
+| 90% | 152 | 142 |
+| 95% | 169 | 166 |
 
-[Charging correction, vehicle weights and decision classes](analysis/README.md#charging-correction-vehicle-weights-and-decision-classes) documents how the corrected estimate affects 400 km feasibility, how the 20 vehicles contribute to the seasonal medians and why a change in sign can leave a decision inside the tolerance band.
+The [energy window test](analysis/inference/usable_energy.csv) applies the same usable share to both packs. It cannot identify the individual effects of temperature, battery control or cell imbalance. The [vehicle measurements](analysis/field_checks/) are separate from the laboratory histories.
 
-[Four decision checks](analysis/README.md#four-checks-on-the-decision-comparisons) separate lifetime output, charging estimates, vehicle decision rules and operating losses. Of 3,438 clear switches, 3,390 occurred at 1,280 kWh/kWh and 48 at 4,800. For a 399 km route at 1.5 percentage points of annual loss, only the pooled charging estimate permits a matched comparison. [Lifetime output](analysis/validation/results/commissioning_life.csv) · [Charging and routes](analysis/validation/results/route_charging.csv) · [Vehicle choices](analysis/validation/results/route_overlap.csv) · [Break-even losses](analysis/results/decomposition.csv)
+## Waiting and withdrawal
 
-[Conversion and grid losses](analysis/README.md#conversion-grid-losses-and-comparable-decisions) affect the timing result. With half displacement and same-year commissioning, 3,438 of 16,384 comparisons cross both ±50 kg limits at the original 100 and 300 kg conversion loads. In a separate, illustrative 598 kg test, none of 8,192 does. [Conversion loads](analysis/validation/results/conversion_load.csv) · [Grid boundary](analysis/validation/results/grid_boundary.csv) · [Route limits](analysis/validation/results/route_boundary.csv) · [Schedule counts](analysis/validation/results/loss_by_schedule.csv) · [Code](analysis/boundary_checks.py)
+At 10,729 km/year, 50 g of extra CO₂e per substitute kilometre and 90% usable energy, the minimum saving before reuse is 64.72 kg CO₂e across six early-exit schedules. Including planned retention lowers it to 42.03 kg. The [derivation](analysis/BOUNDS.md) assumes any protective effect starts at purchase and cannot strengthen with battery age. At 19,312 km/year the corresponding early-exit bound is negative. The data do not identify a causal effect on vehicle life.
 
-[Commissioning and feasible service](analysis/README.md#commissioning-feasible-service-and-forced-purchase) explain how a one-year lead changes which pack can meet a 2026 deadline. [Timing](analysis/validation/results/commissioning_pairs.csv) · [400 km screen](analysis/validation/results/joint_duty.csv) · [Compulsory purchase](analysis/validation/results/forced_at_inspection.csv) · [Travel needed for break-even](analysis/validation/results/service_break_even.csv) · [Script](analysis/policy_checks.py)
+[Operating losses](analysis/validation/results/loss_by_schedule.csv) and [compulsory purchase at inspection](analysis/validation/results/forced_at_inspection.csv) narrow these conditions. The latter assumes that both choices coincide if a purchase is required, independently of potential outcomes.
 
-[Decision checks](analysis/README.md#decision-checks) quantify the charging correction and the sensitivity of recovered storage to the efficiency of its alternative. At half displacement with same-year availability, moving the order from 2025 to 2026 reverses 4,022 of 16,384 rankings. Both margins exceed the illustrative tolerance in magnitude in 3,438 reversals. [Reference efficiency](analysis/validation/results/reference_summary.csv) · [Conditional rankings](analysis/validation/results/ranking_groups.csv) · [Code](analysis/decision_checks.py)
+## Storage orders
 
-[Measured eligibility and carbon bounds](analysis/validation/results/bounds_summary.csv) link 142 qualifying histories at 400 km to 36 settings across six early-exit schedules per annual distance. At 50 g CO₂e per substitute kilometre, the lowest bound on the saving from waiting one year is +64.72 kg at 10,729 km/year and −64.90 kg at 19,312 km/year. A negative bound leaves the ranking open. [Additional calculations](analysis/extensions.py) vary the starting year at 201 km, charger weighting, common auxiliary demand and recovered storage efficiency. [Table 5](analysis/tables/Table_5.csv) reports six efficiency levels for 2025-only intake.
+For the separate 201 km duty, [an automotive buyer](analysis/results/matched_storage.csv) can change the value of a pack released early. At half displacement and recurring storage intake, the Table 5 example gives savings of 198 kg CO₂e without automotive reuse and 208 kg when that option is available.
 
-[Matched checks](analysis/README.md#decisions-at-the-boundary-of-service) add planned retention, isolate resistance, pair 16 storage configurations and vary the year-ten exit rule. Including planned retention lowers the minimum saving at 400 km and 10,729 km/year to 42.03 kg across 5,964 comparisons. Changing recovered efficiency from 88% to 89% reverses two of 16 matched decisions under the 2025-only half-displacement order with 90% reference efficiency. Continuing withdrawal risks through year ten changes 687 signs among 32,768 pairs, all within ±50 kg under both rules. [Code](analysis/robustness.py) · [Year-ten counts](analysis/validation/results/horizon_transitions.csv) · [400 km bounds](analysis/validation/results/scope_400.csv)
+The [dated order comparisons](analysis/inference/delivery_checks.csv) vary preparation time separately from delivery year. With 2026 delivery and half displacement, adding one year of preparation changes 3,364 of 16,384 comparisons from savings above 50 kg for waiting to savings above 50 kg for immediate purchase. Costless holding reduces that count to 1,904. These counts describe the design.
 
-Five [additional tables](analysis/validation/results/) cover the conversion threshold, overlapping eligibility at 399–401 km, alternative initial retention, laboratory timing resolution and matched internal loss comparisons. The [withdrawal bound](analysis/validation/withdrawal.md) adds a proof and three checks for equation (6). For 201 km in 2025 at 10,729 km/year before reuse, at an extra 50 g CO₂e/km, the minimum saving across 108 early-exit settings is 62.94 kg under a common protective effect that cannot strengthen after installation. The analysis also reports 18 planned-service settings separately. [Joint tests](analysis/joint.py) cover seasonal selection, equations (6)–(7), higher losses, interactions and an independent reconstruction of both policies for all 32,768 pairs. The reference result depends on the energy increment. With a fixed 16.02 Wh/km increment replacing the pulse estimates, the lower bound remains positive in 22 of 36 distinct settings. These are design counts. The current quick run matched 135 files, plus five 600 dpi PNGs and five vector PDFs. The earlier source-based run remains documented separately.
+## Reproduce the calculations
 
-Extract the ZIP in an empty directory. For the short run use Python 3.12 with the included requirements.
+Extract the package in a clean folder. From the extracted directory, run
 
 ```sh
 python -m pip install -r requirements.txt
-python rebuild.py --mode quick --out quick-check
+python rebuild.py --mode quick --out ../rebuild
 ```
 
-See the [complete instructions](analysis/README.md) for the full source reconstruction, limitations and input licences. [Charging audit](analysis/charger/README.md) · [Field methods](analysis/field_checks/) · [Additional checks](analysis/validation/results/)
+The [calculation check](analysis/checks/quick_comparison.csv) covers 136 files. All ten [figure exports](analysis/checks/quick_figures.csv) also match. This run uses matched records, saved FASTSim results and processed field inputs. The [full instructions](analysis/README.md) describe source extraction, upstream data and licensing.
 
-ZIP SHA-256   `d5ce71949f58c5ce23e4c4f82a72d82d02386364cd73d4e4b30887d590aa1b4b`
+[Charging data](analysis/charger/) · [Numerical checks](analysis/usable_energy.py) · [Figure captions](analysis/Figure_legends.txt) · [Typeset equations](analysis/equations.pdf) · [Input and output checksums](analysis/SHA256SUMS)
