@@ -1,0 +1,9 @@
+threshold_pct,sample,nonnegative_loss,entered,pass_now,wait_one_year,lower_bound_kg
+88,all_at_cut,1,176,122,105,64.568278
+88,same_cells,1,176,122,105,64.568278
+90,all_at_cut,1,185,152,142,64.722987
+90,all_at_cut,0,185,152,142,64.722987
+90,same_cells,1,176,143,133,64.722987
+90,same_cells,0,176,143,133,64.722987
+92,all_at_cut,1,204,184,181,65.034754
+92,same_cells,1,176,156,153,65.034754

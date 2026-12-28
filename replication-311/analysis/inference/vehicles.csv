@@ -1,0 +1,4 @@
+method,cars,wait,overlap_with_individual,different_from_individual
+own,20,5,5,0
+mean,20,4,0,9
+leave_own_out,20,4,0,9

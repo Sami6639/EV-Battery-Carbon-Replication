@@ -1,0 +1,4 @@
+group,n,shortfall,pass_through_day90,unresolved,lower_pct,upper_pct
+pass_at_inspection,152,107,18,27,70.395,88.158
+one_year_feasible,142,97,18,27,68.31,87.324
+pass_now_but_cannot_wait,10,10,0,0,100.0,100.0

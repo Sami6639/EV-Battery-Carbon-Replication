@@ -1,0 +1,9 @@
+Figure 1. Years since inspection at age eight. Exit at age 16 leaves two years of substitute travel. Reference storage completes the 16-year commitment.
+
+Figure 2. A bounds mean service from the first check in laboratory days (228 cells). B shows 91 histories in recorded distance units, medians (diamonds) and the 400 km threshold at 90% initial retention (dashes).
+
+Figure 3. A shows charge for 20 cars and B three-hour discharge energy for four packs. Dashes mark 400 km at fresh resistance. C shows retrospective savings before reuse at 1.5 times fresh resistance (2025, central survival and grid, Stated Policies). pp denotes percentage points.
+
+Figure 4. One-year savings before reuse. A–C cover 201 km in 2025. A–B use Stated Policies and the central grid. C excludes planned retention. D uses 50 g extra CO₂e/km and 108 early-exit settings per year at 201 km. At 400 km in 2025, 5,112 comparisons expand to 5,964 with planned retention.
+
+Figure 5. Eight largest total variance shares among 15 inputs in 32,768 equally weighted combinations with recurring intake. Interactions enter each contributing factor’s total.

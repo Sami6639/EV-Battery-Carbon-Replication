@@ -1,8 +1,20 @@
 # Beyond Battery Ageing: The Carbon Consequences of Replacement Decisions
 
+## Reproducing the revised analysis
+
+Use Python 3.12 and the versions in requirements.txt. Run the following from this folder with an unused output directory.
+
+```sh
+python rebuild.py --mode quick --out ../rebuild
+```
+
+The quick run compares 135 input, result and table files and separately checks ten exported graphics. It reuses the matched measurements, precomputed driving simulations and processed field inputs. The raw matching and simulator were not run again. Details of the full source procedure appear below. [Index to tables and checks](INDEX.md) · [Proof and limits](BOUNDS.md) · [Figure legends](Figure_legends.txt) · [LaTeX rows](rows.tex).
+
+The 24 inference files add eligibility, follow-up, classification, withdrawal and procurement comparisons. [Findings](verify_findings.py), [discussion](verify_discussion.py) and [decision checks](verify_decisions.py) run as part of rebuild.py. The four method files shared by the first two stages are generated once. The first panels of Tables 2 and 5 retain the original CSV names. The second panels end in 2B and 5B.
+
 ## Charging correction, vehicle weights and decision classes
 
-[Run the checks](boundary_checks.py) through the normal rebuild. They use the existing inputs and print three diagnostics. The 109-file quick comparison and the ten figure files remain unchanged.
+[Run the checks](boundary_checks.py) through the normal rebuild. They use the existing inputs and print three diagnostics. These checks use the same observations as the new comparisons.
 
 * **400 km and the charging correction.** At a loss of 1.5 percentage points per year, the previously duplicated rows imply 400.11 km in year ten for a pack installed immediately. Removing the duplicates gives 399.21 km. Of 185 histories, 138 installed packs still cover the route in year one, but the immediate replacement fails in year ten. There is no matched comparison at that loss rate. At one percentage point per year both strategies remain feasible for 142 histories. The old weights serve only to trace the correction. [Join audit](checks/charging_reconciliation.csv) · [Year-end distances](validation/results/route_charging.csv)
 * **One estimate per car and season.** For each of 20 vehicles take the median of its eligible August–October charge estimates, divide by 145 Ah and take the median across vehicles. The three seasons contain 2,720, 426 and 863 sessions. The vehicle-weighted estimates are 91.7%, 84.6% and 79.9% of rated capacity in 2019, 2020 and 2021. In 2020 the unrounded inputs give 84.62% to two decimal places, against 84.75% when all sessions are pooled. [Vehicle profiles](field_checks/results/vehicle_profiles.csv) · [Session inputs](field_checks/inputs/sessions.csv)
@@ -122,7 +134,7 @@ The [script](validation/audit.py) reads the same 311 charging measurements and c
 
 6. [Withdrawal bound and proof](validation/withdrawal.md). The [126 settings](validation/results/withdrawal_bounds.csv), [schedule summary](validation/results/withdrawal_summary.csv) and [risk profile diagnostics](validation/results/withdrawal_diagnostics.csv) isolate the one-year comparison before reuse. At an extra 50 g CO₂e/km and with a common protective effect that cannot strengthen with pack age, the minimum saving across 108 early-exit settings is 62.94 kg. The 18 planned-service cases are reported separately. The calculation does not measure a causal effect.
 
-The [current run](checks/quick_comparison.csv) used the supplied matched cell, simulator and field inputs. All 109 files matched exactly with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, PyArrow 25.0.1 and Matplotlib 3.10.8. All five PNGs matched byte for byte. The five vector PDFs matched byte for byte as well as in text and rendered pixels. [Figure checks](checks/quick_figures.csv) record both comparisons. The earlier full source log is retained for provenance. Re-running the current full mode would compare 118 files, including forty-three checks added since the archived full run. The original simulation and source extraction were not repeated for this update.
+The [current run](checks/quick_comparison.csv) used the supplied matched cell, simulator and field inputs. All 135 files matched exactly with Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, PyArrow 25.0.1 and Matplotlib 3.10.8. All five PNGs matched byte for byte. The five vector PDFs matched byte for byte as well as in text and rendered pixels. [Figure checks](checks/quick_figures.csv) record both comparisons. The earlier full source log is retained for provenance. Re-running the current full mode would compare 144 files, including the additional inference checks and two new table panels. The original simulation and source extraction were not repeated for this update.
 
 ## Common limits and additional checks
 
@@ -139,7 +151,7 @@ The [current run](checks/quick_comparison.csv) used the supplied matched cell, s
 
 [Validation code](validation/audit.py) and [forty-nine tables](validation/results/) accompany the rebuild. Among 152 initially eligible cell histories the use of mean retention changes 110 delay limits. For the seasonal comparison, four vehicles qualified under the mean loss and five under individual changes, with no shared vehicle. The second check is retrospective. Policy effects on withdrawal and actual displacement of storage purchases are unobserved. Use the results as conditional contrasts.
 
-Both modes run the validation code. The full run compares 118 files, including new extractions and the forty-nine audit tables. The quick run compares 109. The 26 raw input files for the two extraction stages are separate from the three included DTU workbooks. Survey, manufacturing and grid inputs are supplied in processed form. The optional historical audit is separate from these runs.
+Both modes run the validation code. The full run compares 144 files, including new extractions and the forty-nine audit tables. The quick run compares 135. The 26 raw input files for the two extraction stages are separate from the three included DTU workbooks. Survey, manufacturing and grid inputs are supplied in processed form. The optional historical audit is separate from these runs.
 
 ## Reproduce from the supplied data
 

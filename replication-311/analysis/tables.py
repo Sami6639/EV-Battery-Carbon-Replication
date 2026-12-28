@@ -34,3 +34,12 @@ u=pd.read_csv(root/'validation/results/intake_grid.csv')
 for _,v in u[u.efficiency < .9].iterrows():
     rows.append(['now',round(v.efficiency*100)]+[round(v[c]) for c in cols])
 save(5,['Window','Efficiency (%)','0%','25%','50%','100%'],rows)
+
+# Unlettered CSV names give the first panels of Tables 2 and 5.
+u=pd.read_csv(root/'inference/fixed_sets.csv')
+save('2B',['Inspection','Observed','Delay','Share','All cuts eligible','Minimum (kg)'],
+     [[f'{v.threshold_pct:.0f}%',v.common_histories,v.eligible_n,f'{v.eligible_pct:.1f}%',v.eligible_all_three_n,f'{v.stable_min_kg:.2f}'] for v in u.itertuples()])
+u=pd.read_csv(root/'inference/example_2026.csv')
+w=pd.read_csv(root/'validation/results/commissioning_example.csv').sort_values('lead_years')
+save('5B',['Delivery','Holding allowed','Ready at removal','One year to prepare'],
+     [[2025,'No',*map(round,w.only_2025_kg)]]+[[2026,'Yes' if v.holding else 'No',round(v.ready_kg),round(v.one_year_preparation_kg)] for v in u.itertuples()])

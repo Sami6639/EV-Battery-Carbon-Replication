@@ -1,0 +1,3 @@
+km_per_year,comparisons,min_common_kg,min_lower_bound_kg,positive_common,positive_lower_bound,negative_lower_bound,lower_bound_over_50
+10729.496448,5112,186.07044,64.72299,5112,5112,0,5112
+19312.128,5112,185.25404,-64.89941,5112,1704,3408,0

@@ -1,0 +1,5 @@
+km_per_year,path,new_pack_2026_kg,avoided_manufacture_per_pp_kg,extra_substitute_cost_per_pp_kg,net_lower_bound_change_per_pp_kg,matched_groups,pairwise_checks
+10729.496448,SPS,5731.249,57.31249,48.282734,9.029756,426,6390
+10729.496448,SDS,5363.197,53.63197,48.282734,5.349236,426,6390
+19312.128,SPS,5731.249,57.31249,86.904576,-29.592086,426,6390
+19312.128,SDS,5363.197,53.63197,86.904576,-33.272606,426,6390

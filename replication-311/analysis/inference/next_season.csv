@@ -1,0 +1,4 @@
+method,n,MAE_pp,pass_2020,projected_pass_2021,proxy_pass_2021
+mean,20,1.836753,5,0,0
+individual,20,2.464787,5,0,0
+fixed,20,3.654397,5,3,0

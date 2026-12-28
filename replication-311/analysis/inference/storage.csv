@@ -1,0 +1,15 @@
+contrast,tolerance_kg,pairs,sign_change,class_change,wait_to_now,now_to_wait
+change_year_no_lead,50,16384,4022,4613,0,3438
+change_year_no_lead_scaled_598,50,8192,48,0,0,0
+change_year_one_year_lead,50,16384,3240,3534,1956,0
+fixed_2025,50,16384,3304,3691,0,2030
+fixed_2026,25,16384,3958,4294,3637,0
+fixed_2026,50,16384,3958,4456,3364,0
+fixed_2026,100,16384,3958,4601,2866,0
+fixed_2026_N_1280.0,50,8192,3634,3889,3316,0
+fixed_2026_N_4800.0,50,8192,324,567,48,0
+fixed_2026_eff_0.85,50,8192,0,0,0,0
+fixed_2026_eff_0.9,50,8192,3958,4456,3364,0
+fixed_2026_processing_100.0,50,8192,2372,2615,2076,0
+fixed_2026_processing_300.0,50,8192,1586,1841,1288,0
+fixed_2026_scaled_598,50,8192,0,0,0,0

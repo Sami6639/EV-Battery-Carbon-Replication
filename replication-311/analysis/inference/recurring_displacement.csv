@@ -1,0 +1,4 @@
+band_kg,pairs,sign_changes,both_in_band,one_in_band,opposite_beyond_band
+25.0,16384,414,175,173,66
+50.0,16384,414,332,82,0
+100.0,16384,414,414,0,0

@@ -1,0 +1,7 @@
+annual_km,target_kg,maximum_relative_reduction_at_equality,schedule,production
+10729.496448,50.0,not reached,,
+10729.496448,0.0,not reached,,
+10729.496448,-50.0,not reached,,
+19312.128,50.0,0.66376512,GB_21,SPS
+19312.128,0.0,0.82484245,GB_15,SPS
+19312.128,-50.0,0.96096199,GB_15,SPS
